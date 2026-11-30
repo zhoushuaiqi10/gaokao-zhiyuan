@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>高考志愿填报助手公开版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap"
+rel="stylesheet"
+/>
+<style>
+:root {
+color-scheme: light dark;
+--bg: #edf1f6;
+--surface: #fdfefe;
+--surface-alt: #e7edf4;
+--surface-sunken: #f2f5f9;
+--text: #182230;
+--dim: #54657a;
+--faint: #8496ab;
+--border: #d3dce7;
+--border-strong: #b9c8da;
+--accent: #14407c;
+--bar-bg: #0d3161;
+--cta-bg: #14407c;
+--cta-text: #ffffff;
+--accent-soft: #e3edf9;
+--seal: #b3352b;
+--chong: #b3352b;
+--chong-bg: #fbeae8;
+--wen: #2563a8;
+--wen-bg: #e7eff9;
+--bao: #2e7d4f;
+--bao-bg: #e6f3ec;
+--warn-bg: #fdf3e0;
+--warn-text: #7d520d;
+--radius-sm: 8px;
+--radius: 12px;
+--radius-lg: 16px;
+--shadow-sm: 0 1px 2px rgb(18 42 76 / 0.06), 0 1px 6px rgb(18 42 76 / 0.05);
+--shadow-md: 0 2px 6px rgb(18 42 76 / 0.07), 0 10px 28px -8px rgb(18 42 76 / 0.14);
+--ring: 0 0 0 3px rgb(20 64 124 / 0.22);
+--font-sans: "Noto Sans SC", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+--font-serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #0b1220;
+--surface: #16202f;
+--surface-alt: #1e2d44;
+--surface-sunken: #101a29;
+--text: #e9eef6;
+--dim: #9db0c6;
+--faint: #6e8299;
+--border: #2b3c55;
+--border-strong: #3d5474;
+--accent: #6ea8e8;
+--bar-bg: #12283f;
+--cta-bg: #6ea8e8;
+--cta-text: #0b1220;
+--accent-soft: #1d3049;
+--seal: #e07a6e;
+--chong: #e07a6e;
+--chong-bg: #3a2320;
+--wen: #7db1e8;
+--wen-bg: #1d3049;
+--bao: #6fce96;
+--bao-bg: #1d3527;
+--warn-bg: #3a2f18;
+--warn-text: #e8c37a;
+--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 6px rgb(0 0 0 / 0.25);
+--shadow-md: 0 2px 6px rgb(0 0 0 / 0.35), 0 10px 28px -8px rgb(0 0 0 / 0.5);
+--ring: 0 0 0 3px rgb(110 168 232 / 0.3);
+}
+}
+
+* { box-sizing: border-box;}
+html { -webkit-text-size-adjust: 100%;}
+body {
+margin: 0;
+background: var(--bg);
+color: var(--text);
+font-family: var(--font-sans);
+font-size: 16px;
+line-height: 1.5;
+-webkit-font-smoothing: antialiased;
+text-rendering: optimizeLegibility;
+}
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem;}
+button { font-family: inherit; cursor: pointer;}
+input, select, textarea { font-family: inherit;}
+a { color: var(--accent);}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px;}
+input:focus, select:focus, textarea:focus {
+border-color: var(--accent)!important;
+box-shadow: var(--ring);
+outline: none;
+}
+::selection { background: var(--accent-soft);}
+.tnum, input[type="number"] { font-variant-numeric: tabular-nums;}
+.serif { font-family: var(--font-serif);}
+
+/* ---------- 顶部官方入口条 ---------- */
+.topbar {
+background: var(--bar-bg);
+border-bottom: 3px solid var(--seal);
+color: #fff;
+}
+.topbar-inner {
+max-width: 72rem;
+margin: 0 auto;
+padding: 0.5rem 1rem;
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 0.25rem 1rem;
+font-size: 12px;
+}
+.tb-brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; letter-spacing: 0.02em;}
+.tb-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--seal); box-shadow: 0 0 0 2px rgb(255 255 255 / 0.4);}
+.tb-note { opacity: 0.8;}
+.tb-links { margin-left: auto; display: flex; gap: 1rem;}
+.topbar a {
+color: #fff;
+text-decoration: underline;
+text-decoration-color: rgb(255 255 255 / 0.5);
+text-underline-offset: 4px;
+display: inline-flex;
+align-items: center;
+min-height: 2rem;
+}
+.topbar a:hover { text-decoration-color: #fff;}
+
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem 5rem;}
+@media (min-width: 640px) {.wrap { padding-left: 1.5rem; padding-right: 1.5rem;}.topbar-inner { padding-left: 1.5rem; padding-right: 1.5rem;}}
+
+/* ---------- 页头 ---------- */
+header.page-head { padding: 2rem 0 1.75rem;}
+.badge {
+display: inline-flex; align-items: center; gap: 0.5rem;
+border: 1px solid var(--border-strong);
+background: var(--surface);
+border-radius: 999px;
+padding: 0.25rem 0.75rem;
+font-size: 12px; font-weight: 700; color: var(--accent);
+box-shadow: var(--shadow-sm);
+}
+h1.title {
+margin: 1rem 0 0;
+max-width: 42rem;
+font-family: var(--font-serif);
+font-size: 30px; font-weight: 900; line-height: 1.25; letter-spacing: -0.01em;
+}
+@media (min-width: 640px) { h1.title { font-size: 36px; line-height: 1.15;}}
+.lede { margin: 0.75rem 0 0; max-width: 42rem; font-size: 14px; line-height: 1.7; color: var(--dim);}
+.steps { margin: 1.5rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0; font-size: 14px; max-width: 42rem;}
+.steps li { display: flex; align-items: center;}
+.stepbox { display: flex; align-items: center; gap: 0.5rem;}
+.stepnum {
+display: flex; width: 24px; height: 24px; align-items: center; justify-content: center;
+border-radius: 999px; font-family: var(--font-serif); font-size: 12px; font-weight: 900;
+background: var(--surface-alt); color: var(--accent);
+}
+.stepnum-on { background: var(--accent); color: #fff;}
+.steptxt-on { font-weight: 700; color: var(--text);}
+.steptxt { font-weight: 500; color: var(--dim);}
+
+.stepsep { margin: 0 0.75rem; height: 1px; width: 24px; background: var(--border-strong);}
+@media (min-width: 640px) {.stepsep { width: 40px;}}
+.cover-note {
+margin: 1.5rem 0 0; max-width: 42rem;
+display: flex; gap: 0.5rem;
+border-radius: var(--radius);
+padding: 0.625rem 0.875rem;
+font-size: 12px; line-height: 1.7;
+background: var(--warn-bg); color: var(--warn-text);
+}
+.cover-note b { flex-shrink: 0; font-weight: 900;}
+
+/* ---------- 布局 ---------- */
+.layout { display: grid; gap: 1.25rem; align-items: start;}
+@media (min-width: 1024px) {.layout { grid-template-columns: 350px 1fr; gap: 1.75rem;}}
+.col { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0;}
+@media (min-width: 1024px) {.col { gap: 1.75rem;}.col-side { gap: 1.25rem;}}
+
+.card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius-lg);
+box-shadow: var(--shadow-sm);
+overflow: hidden;
+}
+.card-strong { border-color: var(--border-strong); box-shadow: var(--shadow-md);}
+.card-pad { padding: 1rem;}
+@media (min-width: 640px) {.card-pad { padding: 1.25rem;}}
+.kicker { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: var(--accent); margin: 0;}
+.card h2 { font-family: var(--font-serif); font-size: 20px; font-weight: 700; margin: 0.25rem 0 0; line-height: 1.4;}
+.card h2.sm { font-size: 18px; margin-top: 0;}
+.hint { font-size: 12px; line-height: 1.7; color: var(--dim); margin: 0.375rem 0 0;}
+
+/* ---------- 表单 ---------- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;}
+.field label { display: block; margin-bottom: 0.375rem; font-size: 12px; font-weight: 700;}
+.lh { margin-left: 0.25rem; font-weight: 400; color: var(--faint);}
+.input {
+width: 100%;
+border: 1px solid var(--border);
+background: var(--surface-sunken);
+border-radius: var(--radius-sm);
+padding: 0.5rem 0.75rem;
+font-size: 14px;
+color: var(--text);
+}
+.input::placeholder { color: var(--faint);}
+.input-num {
+border-color: var(--border-strong);
+font-size: 18px; font-weight: 700;
+padding: 0.5rem 0.75rem;
+}
+.input-num::placeholder { font-size: 16px; font-weight: 400;}
+.cta {
+margin-top: 0.25rem;
+min-height: 3rem;
+border: none;
+border-radius: var(--radius);
+padding: 0.75rem 1rem;
+font-size: 16px; font-weight: 700;
+background: var(--cta-bg); color: var(--cta-text);
+box-shadow: var(--shadow-sm);
+transition: opacity 120ms ease, transform 80ms ease;
+width: 100%;
+}
+.cta:hover { opacity: 0.9;}
+.cta:active { transform: translateY(1px);}
+.form-error {
+border-radius: var(--radius-sm);
+padding: 0.5rem 0.75rem;
+font-size: 12px; font-weight: 500;
+background: var(--chong-bg); color: var(--seal);
+margin: 0;
+}
+
+/* ---------- 梯度总览 ---------- */
+.grad-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem;}
+.grad-total { font-size: 12px; color: var(--dim);}
+.grad-bar { margin-top: 0.875rem; display: flex; height: 12px; width: 100%; gap: 2px; overflow: hidden; border-radius: 999px;}
+.grad-bar div { border-radius: 999px; transition: width 200ms ease; min-width: 0;}
+.grad-counts { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; text-align: center;}
+.grad-counts p { margin: 0; border-radius: var(--radius-sm); padding: 0.375rem 0;}
+.gc-num { font-size: 18px; font-weight: 900; line-height: 1.4;}
+.gc-lab { margin-left: 0.25rem; font-size: 12px; font-weight: 700;}
+.warn-list { margin: 0.75rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem;}
+.warn-list li { border-radius: 6px; padding: 0.5rem 0.75rem; font-size: 12px; line-height: 1.7; background: var(--warn-bg); color: var(--warn-text);}
+
+/* ---------- 清单 ---------- */
+.progress { margin-top: 0.625rem; height: 6px; width: 100%; overflow: hidden; border-radius: 999px; background: var(--surface-alt);}
+.progress div { height: 100%; border-radius: 999px; background: var(--bao); transition: width 200ms ease;}
+.count-pill { border-radius: 999px; background: var(--surface-alt); padding: 0.125rem 0.5rem; font-size: 12px; font-weight: 700; color: var(--dim); white-space: nowrap;}
+.check-group-label { margin: 0.75rem 0 0.125rem; display: flex; align-items: center; gap: 0.5rem; font-size: 12px; font-weight: 900; letter-spacing: 0.05em; color: var(--accent);}
+.check-group-label::before,.check-group-label::after { content: ""; height: 1px; flex: 1; background: var(--border);}
+.check-item { display: flex; cursor: pointer; align-items: flex-start; gap: 0.5rem; border-radius: 6px; padding: 0.5rem;}
+.check-item:hover { background: var(--surface-alt);}
+.check-item input { margin-top: 2px; width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--accent);}
+.check-item span { font-size: 14px; line-height: 1.7;}
+.check-item.done span { color: var(--dim); text-decoration: line-through;}
+
+/* ---------- 推荐 ---------- */
+.rec-head { border-bottom: 1px solid var(--border); padding: 1rem;}
+@media (min-width: 640px) {.rec-head { padding: 1rem 1.25rem;}}
+.chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 1rem 1rem 0;}
+@media (min-width: 640px) {.chip-row { padding-left: 1.25rem; padding-right: 1.25rem;}}
+.chip {
+display: inline-flex; min-height: 2.25rem; align-items: center; gap: 0.375rem;
+border-radius: 999px; border: 1px solid var(--border-strong);
+padding: 0.375rem 0.875rem; font-size: 14px;
+background: var(--surface); color: var(--dim);
+transition: background 120ms ease, color 120ms ease;
+}
+.cdot { width: 8px; height: 8px; border-radius: 999px;}
+.chip[aria-pressed="true"] { border-color: var(--cta-bg); background: var(--cta-bg); color: var(--cta-text); font-weight: 700;}
+.mine-txt { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--dim);}
+.mine-txt b { color: var(--text);}
+.oor-note { margin: 1rem 1rem 0; border-radius: var(--radius-sm); padding: 0.625rem 0.875rem; font-size: 12px; line-height: 1.7; background: var(--warn-bg); color: var(--warn-text);}
+@media (min-width: 640px) {.oor-note { margin-left: 1.25rem; margin-right: 1.25rem;}}
+.empty-note { padding: 2rem 1rem; text-align: center; font-size: 14px; line-height: 1.7; color: var(--dim); margin: 0;}
+.school-list { list-style: none; margin: 0; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;}
+@media (min-width: 640px) {.school-list { padding: 1.25rem;}}
+.rec-foot { border-top: 1px solid var(--border); padding: 0.75rem 1rem; font-size: 12px; line-height: 1.7; color: var(--dim); margin: 0;}
+@media (min-width: 640px) {.rec-foot { padding-left: 1.25rem; padding-right: 1.25rem;}}
+
+.school-card {
+border: 1px solid var(--border);
+border-radius: var(--radius);
+background: var(--surface);
+padding: 1rem;
+box-shadow: var(--shadow-sm);
+transition: box-shadow 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+.school-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px);}
+@media (prefers-reduced-motion: reduce) {
+.school-card { transition: none;}
+.school-card:hover { transform: none;}
+.grad-bar div,.progress div { transition: none;}
+}
+.school-top { display: flex; align-items: flex-start; gap: 0.75rem;}
+.school-main { min-width: 0; flex: 1;}
+.school-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; margin: 0;}
+.sch-nm { font-family: var(--font-serif); font-size: 18px; font-weight: 700; line-height: 1.4;}
+.sch-city { font-size: 12px; color: var(--dim);}
+.tag-pill { border-radius: 999px; background: var(--surface-alt); padding: 0.125rem 0.5rem; font-size: 12px; font-weight: 500; color: var(--dim);}
+.school-diff { margin: 0.25rem 0 0; font-size: 12px; line-height: 1.7; color: var(--dim);}
+.tier-pill { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.25rem; border-radius: 999px; padding: 0.25rem 0.625rem; font-size: 12px; font-weight: 900;}
+.tier-w { font-weight: 700;}
+.tier-none { background: var(--surface-alt); color: var(--dim); font-weight: 500;}
+.metric-band {
+margin-top: 0.75rem;
+display: grid; grid-template-columns: repeat(3, 1fr);
+border-radius: var(--radius-sm);
+background: var(--surface-sunken);
+padding: 0.625rem 0.25rem;
+}
+.metric-band > div { padding: 0 0.5rem; text-align: center;}
+.metric-band > div + div { border-left: 1px solid var(--border);}
+.metric-band dd { margin: 0; font-size: 16px; font-weight: 900; line-height: 1.5;}
+.metric-band dt { font-size: 12px; color: var(--faint);}
+.majors { margin-top: 0.75rem;}
+.majors p { font-size: 12px; line-height: 1.7; color: var(--dim); margin: 0;}
+.majors p b { color: var(--text);}
+.major-chips { margin-top: 0.375rem; display: flex; flex-wrap: wrap; gap: 0.375rem;}
+.major-chips span { border-radius: 999px; border: 1px solid var(--border); background: var(--surface); padding: 0.125rem 0.5rem; font-size: 12px;}
+.tuition-note { margin: 0.625rem 0 0; font-size: 12px; line-height: 1.7; color: var(--dim);}
+.school-foot { margin-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; border-top: 1px dashed var(--border); padding-top: 0.75rem;}
+.src-txt { min-width: 0; flex: 1; font-size: 12px; line-height: 1.7; color: var(--faint); margin: 0;}
+.add-btn {
+display: inline-flex; min-height: 2.5rem; align-items: center; flex-shrink: 0;
+border: none; border-radius: var(--radius-sm);
+padding: 0.5rem 1rem; font-size: 14px; font-weight: 700;
+background: var(--cta-bg); color: var(--cta-text);
+transition: opacity 120ms ease, transform 80ms ease;
+}
+.add-btn:hover { opacity: 0.9;}
+.add-btn:active { transform: translateY(1px);}
+.add-btn[disabled] { background: var(--surface-alt); color: var(--dim); cursor: default;}
+.add-btn[disabled]:hover { opacity: 1;}
+
+/* ---------- 志愿表 ---------- */
+.choices-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); padding: 1rem;}
+@media (min-width: 640px) {.choices-head { padding-left: 1.25rem; padding-right: 1.25rem;}}
+.choices-sub-txt { margin-left: auto; font-size: 12px; line-height: 1.7; color: var(--dim);}
+.mini-counts { display: flex; gap: 0.375rem; font-size: 12px; font-weight: 700;}
+.mini-counts span { border-radius: 999px; padding: 0.125rem 0.5rem;}
+.export-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;}
+.export-btn {
+min-height: 2.5rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+background: var(--surface); color: var(--accent);
+padding: 0.5rem 0.875rem; font-size: 13px; font-weight: 700;
+}
+.export-btn:hover { background: var(--accent-soft);}
+.export-btn:active { transform: translateY(1px);}
+.save-note { font-size: 12px; line-height: 1.7; color: var(--dim); margin: 0.5rem 0 0;}
+.copy-ok { font-size: 12px; font-weight: 700; color: var(--bao);}
+.choice-list { list-style: none; margin: 0; padding: 0;}
+.choice-list > li { border-top: 1px solid var(--border);}
+.choice-list > li:first-child { border-top: none;}
+.choice-row { display: flex; gap: 0.75rem; padding: 0.875rem 1rem;}
+@media (min-width: 640px) {.choice-row { padding-left: 1.25rem; padding-right: 1.25rem;}}
+.choice-badges { display: flex; flex-direction: column; align-items: center; gap: 0.375rem;}
+.choice-idx {
+display: flex; width: 32px; height: 32px; align-items: center; justify-content: center;
+border-radius: 999px; background: var(--accent-soft);
+font-family: var(--font-serif); font-size: 16px; font-weight: 900; color: var(--accent);
+}
+.tier-badge {
+display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center;
+border-radius: 999px; font-family: var(--font-serif); font-size: 14px; font-weight: 900; flex-shrink: 0;
+}
+.choice-main { min-width: 0; flex: 1;}
+.ch-sch { font-size: 16px; font-weight: 700; line-height: 1.5; margin: 0;}
+.ch-city { margin-left: 0.5rem; font-size: 12px; font-weight: 400; color: var(--dim);}
+.ch-maj { font-size: 14px; line-height: 1.6; margin: 0;}
+.ch-meta { margin: 0.125rem 0 0; font-size: 12px; line-height: 1.7; color: var(--dim);}
+.choice-actions { display: flex; flex-shrink: 0; flex-direction: column; gap: 0.25rem;}
+.icon-btn {
+border: 1px solid var(--border); background: var(--surface); color: var(--text);
+border-radius: var(--radius-sm); padding: 0.25rem 0.5rem; font-size: 14px; line-height: 1.2;
+min-height: 2rem; min-width: 2.25rem;
+}
+.icon-btn:hover { background: var(--surface-alt);}
+.icon-btn[disabled] { opacity: 0.3; cursor: default;}
+.icon-btn.txt { font-size: 12px;}
+.icon-btn.danger { color: var(--seal);}
+.icon-btn.danger:hover { background: var(--chong-bg);}
+.add-choice-zone { border-top: 1px solid var(--border); padding: 0.75rem 1rem;}
+@media (min-width: 640px) {.add-choice-zone { padding-left: 1.25rem; padding-right: 1.25rem;}}
+.add-choice-open {
+min-height: 3rem; width: 100%;
+border: 2px dashed var(--border-strong); border-radius: var(--radius);
+background: transparent; padding: 0.75rem;
+font-size: 14px; font-weight: 700; color: var(--accent);
+}
+.add-choice-open:hover { background: var(--accent-soft);}
+
+/* ---------- 志愿表单 ---------- */
+.choice-form { display: flex; flex-direction: column; gap: 0.75rem;}
+.span2 { grid-column: span 2;}
+@media (min-width: 640px) {.cfg-grid { grid-template-columns: repeat(3, 1fr);} .span2 { grid-column: span 1;}}
+.tier-picker { display: flex; gap: 0.25rem;}
+.tier-picker button {
+flex: 1; border: 1px solid var(--border); background: var(--surface); color: var(--dim);
+border-radius: 6px; padding: 0.375rem 0.5rem;
+font-family: var(--font-serif); font-size: 14px; font-weight: 900;
+min-height: 2.25rem;
+}
+.suggest-btn { align-self: flex-start; border: none; border-radius: 6px; background: var(--surface-alt); color: var(--text); padding: 0.375rem 0.75rem; font-size: 12px; min-height: 2.25rem;}
+.form-row-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem;}
+.obey-label { display: flex; cursor: pointer; align-items: center; gap: 0.5rem; font-size: 14px; padding: 0.25rem 0;}
+.obey-label input { width: 20px; height: 20px; accent-color: var(--accent);}
+.notes-grow { min-width: 10rem; flex: 1;}
+.submit-btn {
+min-height: 2.5rem; border: none; border-radius: var(--radius-sm);
+padding: 0.5rem 1rem; font-size: 14px; font-weight: 700;
+background: var(--cta-bg); color: var(--cta-text);
+}
+.submit-btn:hover { opacity: 0.9;}
+.cancel-btn { min-height: 2.5rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: var(--radius-sm); padding: 0.5rem 1rem; font-size: 14px;}
+.edit-zone { padding: 0.75rem 1rem;}
+@media (min-width: 640px) {.edit-zone { padding-left: 1.25rem; padding-right: 1.25rem;}}
+
+/* ---------- 方法速览 ---------- */
+.guide-grid { margin-top: 0.5rem; display: flex; flex-direction: column; font-size: 14px; line-height: 1.7;}
+@media (min-width: 640px) {.guide-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem;}}
+.guide-grid > div { border-top: 1px solid var(--border); padding: 1rem 0;}
+.guide-grid > div:first-child { border-top: none;}
+@media (min-width: 640px) {.guide-grid > div { border-top: none; padding: 0.75rem 0;}}
+.guide-grid h3 { font-size: 14px; font-weight: 700; color: var(--accent); margin: 0 0 0.25rem;}
+.guide-grid p,.guide-grid ul { color: var(--dim); margin: 0;}
+.guide-grid ul { list-style: disc; padding-left: 1.25rem;}
+.guide-authority { border-radius: var(--radius-sm); background: var(--surface-alt); padding: 0.75rem 0.875rem; font-size: 12px; line-height: 1.7; color: var(--dim);}
+@media (min-width: 640px) {.guide-authority { grid-column: span 2;}}
+
+footer.page-foot { max-width: 72rem; margin: 0 auto; padding: 0 1rem 2.5rem; font-size: 12px; line-height: 1.7; color: var(--faint);}
+@media (min-width: 640px) { footer.page-foot { padding-left: 1.5rem; padding-right: 1.5rem;}}
+.hidden { display: none!important;}
+
+@media print {
+.tb-links,.cta,.chip-row,.add-btn,.choice-actions,.add-choice-zone,.export-row { display: none!important;}
+body { background: #fff;}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+<div class="topbar-inner">
+<span class="tb-brand"><span class="tb-dot" aria-hidden="true"></span>志愿填报草表工具 · 非官方系统</span>
+<span class="tb-note">正式填报请到本省教育考试院志愿填报系统</span>
+<span class="tb-links">
+<a href="https://gaokao.chsi.com.cn/" target="_blank" rel="noreferrer">阳光高考官网</a>
+<a href="https://gaokao.chsi.com.cn/zyck/zy/" target="_blank" rel="noreferrer">阳光志愿系统</a>
+</span>
+</div>
+</div>
+
+<div class="wrap">
+<header class="page-head">
+<p class="badge">2026 年院校库 · 广东 / 河北 / 山东已核查收录 · 公开版</p>
+<h1 class="title">输入分数位次，看你能报哪些学校</h1>
+<p class="lede">
+填好省份、科类、分数和全省位次，就能按 2026 年各校最低投档线，
+把你够得上的院校按「冲、稳、保」列出来——冲只留投档线高你 10 分以内的，
+连王牌专业和一年学费一起看；看中的一键加进志愿表。
+最后一步正式填报，仍要回本省考试院系统完成。
+</p>
+<ol class="steps" aria-label="使用流程">
+<li><span class="stepbox"><span class="stepnum stepnum-on" aria-hidden="true">1</span><span class="steptxt steptxt-on">输入成绩</span></span><span class="stepsep" aria-hidden="true"></span></li>
+<li><span class="stepbox"><span class="stepnum" aria-hidden="true">2</span><span class="steptxt">看能报的院校</span></span><span class="stepsep" aria-hidden="true"></span></li>
+<li><span class="stepbox"><span class="stepnum" aria-hidden="true">3</span><span class="steptxt">排好志愿表</span></span></li>
+</ol>
+<p class="cover-note">
+<b>覆盖范围</b>
+<span>院校库为广东、河北、山东三省的 2026 年数据。其他省份的投档数据还没核查到可靠来源，
+暂未收录——选其他省份查询时会看到说明，下方志愿表仍可手动添加、排梯度。</span>
+</p>
+</header>
+
+<div class="layout">
+<div class="col col-side">
+<!-- 第一步 · 成绩 -->
+<section class="card card-strong" aria-label="考生档案">
+<div class="card-pad" style="padding-bottom:0">
+<p class="kicker">第一步 · 输入成绩</p>
+<h2>我的分数与位次</h2>
+<p class="hint">
+位次请对照本省公布的一分一段表填写——跨年比较主要看位次；分档时「冲」按分数差把关，只留最低投档分高你 1–10 分的院校，其余档结合位次判断，少数只有位次的数据行按位次差分档。
+院校库目前已收录广东、河北、山东三省 2026 年数据，其他省份会给出说明。
+</p>
+</div>
+<form id="profile-form" class="card-pad" style="display:flex;flex-direction:column;gap:0.875rem" novalidate>
+<div class="form-grid">
+<div class="field">
+<label for="f-province">省份</label>
+<select id="f-province" class="input"></select>
+</div>
+<div class="field">
+<label for="f-track">科类 / 首选科目</label>
+<select id="f-track" class="input"></select>
+</div>
+<div class="field">
+<label for="f-score">高考总分<span class="lh">满分多为 750</span></label>
+<input id="f-score" class="input input-num tnum" type="number" inputmode="numeric" placeholder="如 612" />
+</div>
+<div class="field">
+<label for="f-rank">全省位次<span class="lh">名次越小越靠前</span></label>
+<input id="f-rank" class="input input-num tnum" type="number" inputmode="numeric" placeholder="如 8500" />
+</div>
+<div class="field">
+<label for="f-batch">填报批次</label>
+<select id="f-batch" class="input"></select>
+</div>
+<div class="field">
+<label for="f-subjects">选科组合</label>
+<input id="f-subjects" class="input" type="text" placeholder="如 物理+化学+生物" />
+</div>
+</div>
+<p id="profile-error" class="form-error hidden" role="alert"></p>
+<button type="submit" class="cta">查看我能报考的院校 →</button>
+</form>
+</section>
+
+<!-- 梯度总览 -->
+<section class="card card-pad" aria-label="梯度总览">
+<div class="grad-head">
+<h2 class="sm serif">梯度总览</h2>
+<span class="grad-total tnum" id="grad-total"></span>
+</div>
+<div id="grad-body"></div>
+<ul class="warn-list hidden" id="warn-list"></ul>
+</section>
+
+<!-- 五步清单 -->
+<section class="card card-pad" aria-label="填报流程清单">
+<div class="grad-head">
+<h2 class="sm serif">填报五步清单</h2>
+<span class="count-pill tnum" id="check-count"></span>
+</div>
+<div class="progress" aria-hidden="true"><div id="check-bar" style="width:0%"></div></div>
+<div id="check-list"></div>
+</section>
+</div>
+
+<div class="col">
+<!-- 第二步 · 推荐 -->
+<section id="rec-section" class="card card-strong hidden" aria-label="能报考的院校"></section>
+
+<!-- 第三步 · 志愿表 -->
+<section class="card" aria-label="志愿表">
+<div class="choices-head">
+<div>
+<p class="kicker">第三步 · 排志愿表</p>
+<h2 style="margin-top:0.125rem">我的志愿表</h2>
+</div>
+<span class="choices-sub-txt tnum" id="choices-sub">共 0 条 · 顺序即平行志愿检索顺序，最想去的放最前</span>
+<span class="mini-counts hidden" id="choices-counts">
+<span style="background:var(--chong-bg);color:var(--chong)" id="mc-chong"></span>
+<span style="background:var(--wen-bg);color:var(--wen)" id="mc-wen"></span>
+<span style="background:var(--bao-bg);color:var(--bao)" id="mc-bao"></span>
+</span>
+<div style="flex-basis:100%">
+<div class="export-row hidden" id="export-row">
+<button type="button" class="export-btn" id="btn-copy">复制志愿表</button>
+<button type="button" class="export-btn" id="btn-download">下载志愿表（.txt）</button>
+<span class="copy-ok hidden" id="copy-ok">已复制，去粘贴保存吧</span>
+</div>
+<p class="save-note hidden" id="save-note">公开版不保存数据：志愿表只在本次打开页面期间有效，刷新或关闭就会清空。定稿前请用上面的按钮复制或下载留存，或截图保存。</p>
+</div>
+</div>
+<p class="empty-note" id="choices-empty">
+志愿表还是空的。用下方表单，把你在阳光高考 / 本省招生专业目录里
+查到的院校专业一条条加进来，并填上往年参考位次。
+</p>
+<ol class="choice-list" id="choice-list"></ol>
+<div class="add-choice-zone" id="add-zone">
+<button type="button" class="add-choice-open" id="btn-open-add">＋ 添加一条志愿</button>
+<div id="add-form-host" class="hidden"></div>
+</div>
+</section>
+
+<!-- 方法速览 -->
+<section class="card card-pad" aria-label="填报方法说明">
+<h2 class="sm serif">填报方法速览</h2>
+<div class="guide-grid">
+<div>
+<h3>一、位次法：比位次，不比分数</h3>
+<p>每年试题难度、招生计划都在变，同一所学校今年的录取分数和去年不能直接比；但它录取到的
+全省位次相对稳定。做法：用一分一段表把你的分数换成位次，再拿这个位次去和目标院校
+往年投档最低位次比——差得越少越「稳」；本页分档在此基础上，对「冲」档再加一道分数差门槛（只留高你 1–10 分，见第四节）。</p>
+</div>
+<div>
+<h3>二、平行志愿：顺序就是检索顺序</h3>
+<p>平行志愿按「分数优先、遵循志愿」投档：系统从你填的第 1 个志愿开始逐个检索，
+碰到第一个有空额的就投进去，后面的不再看。所以把最想去的放前面，
+并按冲→稳→保拉开梯度；一旦投档后被退档，本批次往往只能等征集志愿，
+「服从专业调剂」要慎重权衡。各省志愿数量与规则不同，以本省当年政策为准。</p>
+</div>
+<div>
+<h3>三、三个最常见的坑</h3>
+<ul>
+<li>只看分数不看位次，拿今年分数直接套去年分数线；</li>
+<li>全部填同一档次的学校，没有保底，或梯度倒置；</li>
+<li>没看招生章程就填报：单科成绩、语种、身体条件受限都可能导致投档后退档。</li>
+</ul>
+</div>
+<div>
+<h3>四、推荐结果怎么看</h3>
+<p>推荐用的是各校 2026 年最低专业组的投档线——那是这所学校最容易进的门槛，
+热门专业组往往高出一截，所以「稳」也不等于稳进某个专业。
+「冲」只保留最低投档分比你高 1–10 分的院校：高出 10 分以上基本够不着，
+这类院校会从推荐里去掉并单独计数提示，不拿来凑冲刺名额；
+少数只有位次、没有分数的数据行仍按位次差分档。
+学费是普通专业的年学费区间，中外合作、国际校区、软件工程后两年等高收费项目单列在卡片说明里。
+院校库只收录了核查过来源的数据，目前覆盖广东、河北、山东三省的部分 985/211 院校，
+没收录不等于不能报，完整名单以本省《招生专业目录》为准。</p>
+</div>
+<div class="guide-authority">
+权威数据去哪里查：院校招生章程、招生计划和阳光志愿推荐在
+<a href="https://gaokao.chsi.com.cn/" target="_blank" rel="noreferrer">阳光高考平台</a>；
+一分一段表、招生专业目录和正式填报入口在本省教育考试院官网（可从阳光高考的各省专区进入）。
+本页所有参考位次都由你查证后自行填入，不代替官方数据。
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+
+<footer class="page-foot">
+院校库数据为 2026 年本科批普通类最低专业组投档线快照，每所学校卡片下都标注了来源链接；
+学费为各校招生章程口径的普通专业年学费区间。本页为填报规划草表工具，不隶属于任何官方机构，
+正式填报请到本省教育考试院系统完成，并以当年公布的招生专业目录与投档数据为准。
+</footer>
+
+<script>
+"use strict";
+var SCHOOLS = [{"id":1,"name":"北京大学","province":"广东","category":"物理类","year":2026,"minScore":690,"minRank":110,"groupNote":"校本部 205 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5300,"tuitionNote":"校本部多数专业 5000 元/年，理科试验班、计算机类、电子信息类等 5300 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/daxue/202506/t20250609_2673555.shtml","majors":"数学、物理学、化学、生物学、计算机科学与技术、法学、中国语言文学、临床医学"},{"id":2,"name":"清华大学","province":"广东","category":"物理类","year":2026,"minScore":689,"minRank":121,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5000,"tuitionNote":"普通专业 5000 元/年；美术学类、设计学类 10000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/daxue/202506/t20250609_2673562.shtml","majors":"数学、物理学、计算机科学与技术、机械工程、电气工程、建筑学、土木工程、工商管理"},{"id":3,"name":"中国人民大学","province":"广东","category":"物理类","year":2026,"minScore":670,"minRank":971,"groupNote":"校本部 204 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":6000,"tuitionNote":"多数专业 5000 元/年，外语类 6000 元/年；中法学院 70000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/daxue/202506/t20250609_2673560.shtml","majors":"哲学、理论经济学、应用经济学、法学、政治学、社会学、马克思主义理论、新闻传播学"},{"id":4,"name":"北京航空航天大学","province":"广东","category":"物理类","year":2026,"minScore":664,"minRank":1555,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5500,"tuitionNote":"社会科学试验班 5000 元/年，其他专业 5500 元/年；软件工程三、四年级 15000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zs.buaa.edu.cn/info/1047/3327.htm","majors":"力学、仪器科学与技术、材料科学与工程、控制科学与工程、计算机科学与技术、航空宇航科学与技术、软件工程、交通运输工程"},{"id":5,"name":"北京理工大学","province":"广东","category":"物理类","year":2026,"minScore":663,"minRank":1673,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":6000,"tuitionNote":"经管、法学等 5000 元/年，其余 5500 元/年，外语类 6000 元/年；中外合作专业 5.7 万–7.8 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/bei_jing/dongtai/202507/t20250710_2680071.shtml","majors":"物理学、材料科学与工程、控制科学与工程、兵器科学与技术"},{"id":6,"name":"哈尔滨工业大学","province":"广东","category":"物理类","year":2026,"minScore":672,"minRank":781,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"哈尔滨","tags":"985 · 211 · 双一流","tuitionMin":5500,"tuitionMax":6230,"tuitionNote":"校本部、威海校区 5500 元/年，深圳校区 6230 元/年；软件工程后两年 15000 元/年（2025 年招生专业目录）","tuitionSourceUrl":"https://www.tezhaosheng.com/college328/special_plan/s64/","majors":"力学、机械工程、材料科学与工程、控制科学与工程、计算机科学与技术、土木工程、航空宇航科学与技术、环境科学与工程"},{"id":7,"name":"复旦大学","province":"广东","category":"物理类","year":2026,"minScore":679,"minRank":429,"groupNote":"校本部 205 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":6500,"tuitionMax":8140,"tuitionNote":"按学分收费，按学年预收 6500–8140 元/年（2025 年招生章程）","tuitionSourceUrl":"https://shmc.fudan.edu.cn/news/2025/0525/c1897a145499/page.htm","majors":"哲学、数学、物理学、化学、生物学、临床医学、药学、集成电路科学与工程"},{"id":8,"name":"上海交通大学","province":"广东","category":"物理类","year":2026,"minScore":677,"minRank":510,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":6500,"tuitionMax":7400,"tuitionNote":"大部分本科专业 6500–7400 元/年；浦江国际学院、巴黎卓越工程师学院 6.5 万–7.5 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/shang_hai/dongtai/202506/t20250606_2673083.shtml","majors":"数学、物理学、机械工程、材料科学与工程、电子科学与技术、计算机科学与技术、临床医学、船舶与海洋工程"},{"id":9,"name":"浙江大学","province":"广东","category":"物理类","year":2026,"minScore":676,"minRank":530,"groupNote":"校本部 205 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"杭州","tags":"985 · 211 · 双一流","tuitionMin":5300,"tuitionMax":6000,"tuitionNote":"其他专业 5300 元/年，农林 5500 元/年，工科/医学 6000 元/年，部分专业上浮 15%；海宁国际校区 16 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://hwyst.hangzhou.com.cn/xwfb/content/2025-06/06/content_9010872.htm","majors":"化学、生物学、机械工程、光学工程、材料科学与工程、计算机科学与技术、临床医学、软件工程"},{"id":10,"name":"中国科学技术大学","province":"广东","category":"物理类","year":2026,"minScore":673,"minRank":746,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"合肥","tags":"985 · 211 · 双一流","tuitionMin":4800,"tuitionMax":4800,"tuitionNote":"学费统一 4800 元/学年（2025 年招生章程）","tuitionSourceUrl":"https://www.eol.cn/anhui/ahgd/202506/t20250605_2672890.shtml","majors":"数学、物理学、化学、天文学、生物学、材料科学与工程、计算机科学与技术、核科学与技术"},{"id":11,"name":"南京大学","province":"广东","category":"物理类","year":2026,"minScore":670,"minRank":928,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"南京","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":7480,"tuitionNote":"文科 5200 元/年、理科 5500 元/年、工科 5800 元/年，医学及省优势学科上浮后最高 7480 元/年（2025 年招生章程）","tuitionSourceUrl":"https://www.eol.cn/jiangsu/jsgd/202505/t20250530_2671880.shtml","majors":"哲学、物理学、化学、天文学、大气科学、生物学、计算机科学与技术、图书情报与档案管理"},{"id":12,"name":"东南大学","province":"广东","category":"物理类","year":2026,"minScore":660,"minRank":2130,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"南京","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":7480,"tuitionNote":"文科 5200 元/年、理科 5800 元/年、工科 6380 元/年、医科 7480 元/年（2025 年收费公示）","tuitionSourceUrl":"http://xxgk.seu.edu.cn/2024/1206/c10817a513889/page.htm","majors":"机械工程、材料科学与工程、电子科学与技术、信息与通信工程、计算机科学与技术、建筑学、土木工程、交通运输工程"},{"id":13,"name":"南开大学","province":"广东","category":"物理类","year":2026,"minScore":646,"minRank":5065,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"天津","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":6200,"tuitionNote":"文科/经管类 5200 元/年，理工类 5800 元/年，医学类 6200 元/年（2025 年分省招生计划）","tuitionSourceUrl":"https://www.tezhaosheng.com/college323/special_plan/s41/","majors":"应用经济学、世界史、数学、化学、统计学、材料科学与工程"},{"id":14,"name":"西北工业大学","province":"广东","category":"物理类","year":2026,"minScore":646,"minRank":4814,"groupNote":"校本部 204 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"西安","tags":"985 · 211 · 双一流","tuitionMin":5250,"tuitionMax":6600,"tuitionNote":"文科 5500 元/年，理工 5250–6600 元/年；中外合作专业 7 万–9 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://shaanxi.eol.cn/shxgd/202506/t20250603_2672314.shtml","majors":"机械工程、材料科学与工程、航空宇航科学与技术"},{"id":15,"name":"电子科技大学","province":"广东","category":"物理类","year":2026,"minScore":645,"minRank":5309,"groupNote":"校本部 204 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"成都","tags":"985 · 211 · 双一流","tuitionMin":6000,"tuitionMax":7200,"tuitionNote":"文科/外语/经管 6000 元/年，理工 6500 元/年，临床医学 7200 元/年；中外合作（格拉斯哥学院）100000 元/年（2026 年本科招生专业目录）","tuitionSourceUrl":"https://www.xinshinet.com/cyzd/17508.html","majors":"电子科学与技术、信息与通信工程"},{"id":16,"name":"西安交通大学","province":"广东","category":"物理类","year":2026,"minScore":644,"minRank":5507,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"西安","tags":"985 · 211 · 双一流","tuitionMin":4250,"tuitionMax":7150,"tuitionNote":"哲学 4250 元/年，经法教文史管 5500 元/年，理/工/交叉 6600 元/年，医学 7150 元/年（2025 年招生章程）","tuitionSourceUrl":"http://zs.xjtu.edu.cn/info/1656/6750.htm","majors":"力学、机械工程、材料科学与工程、电气工程、控制科学与工程、管理科学与工程、工商管理、动力工程及工程热物理"},{"id":17,"name":"大连理工大学","province":"广东","category":"物理类","year":2026,"minScore":642,"minRank":6079,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"大连","tags":"985 · 211 · 双一流","tuitionMin":5760,"tuitionMax":6240,"tuitionNote":"哲学、新闻传播类 5760 元/年，多数理工/经管类 6240 元/年；软件工程前两年 5200 元/年（2024 年教育收费公示）","tuitionSourceUrl":"https://info.dlut.edu.cn/__local/7/40/34/0C28E3B6AF907FC446E01873992_61C0F1EE_32B29.pdf","majors":"力学、机械工程、化学工程与技术"},{"id":18,"name":"天津大学","province":"广东","category":"物理类","year":2026,"minScore":641,"minRank":6438,"groupNote":"校本部 205 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"天津","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":6200,"tuitionNote":"普通专业 5200–6200 元/年；软件工程后两年 14000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zs.tju.edu.cn/info/1116/2509.htm","majors":"化学、材料科学与工程、动力工程及工程热物理、化学工程与技术、管理科学与工程"},{"id":19,"name":"同济大学","province":"广东","category":"物理类","year":2026,"minScore":641,"minRank":6302,"groupNote":"校本部 204 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":6500,"tuitionMax":8100,"tuitionNote":"文科 6500–7100 元/年，理工 7000–7700 元/年，医学 7400–8100 元/年（2025 年新生缴费标准）","tuitionSourceUrl":"http://www.gaosan.com/gaokao/629083.html","majors":"生物学、建筑学、土木工程、测绘科学与技术、环境科学与工程、城乡规划学、风景园林学、设计学"},{"id":20,"name":"华中科技大学","province":"广东","category":"物理类","year":2026,"minScore":638,"minRank":7401,"groupNote":"校本部 207 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"武汉","tags":"985 · 211 · 双一流","tuitionMin":4500,"tuitionMax":5850,"tuitionNote":"普通专业 4500–5850 元/年；软件工程第三、四学年 16000 元/年（2025 年招生章程）","tuitionSourceUrl":"http://m.wh.bendibao.com/edu/187651.shtm","majors":"机械工程、光学工程、材料科学与工程、电气工程、计算机科学与技术、基础医学、临床医学、公共卫生与预防医学"},{"id":21,"name":"华东师范大学","province":"广东","category":"物理类","year":2026,"minScore":637,"minRank":7674,"groupNote":"校本部 205 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":null,"tuitionMax":null,"tuitionNote":"","tuitionSourceUrl":"","majors":""},{"id":22,"name":"武汉大学","province":"广东","category":"物理类","year":2026,"minScore":633,"minRank":9138,"groupNote":"校本部 206 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"武汉","tags":"985 · 211 · 双一流","tuitionMin":4500,"tuitionMax":5850,"tuitionNote":"一般专业 4500 元/年，重点专业 5850 元/年；建筑学（中外合作办学）72000 元/年（2025 年分省招生计划）","tuitionSourceUrl":"https://www.gk100.com/read_205573577.htm","majors":"理论经济学、法学、化学、生物学、测绘科学与技术、口腔医学、图书情报与档案管理、水利工程"},{"id":23,"name":"北京师范大学","province":"广东","category":"物理类","year":2026,"minScore":632,"minRank":9493,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":4800,"tuitionMax":6000,"tuitionNote":"普通专业 4800–5400 元/年，外语类 6000 元/年；艺术类 8000–10000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/bei_jing/dongtai/202507/t20250710_2680148.shtml","majors":"哲学、教育学、心理学、中国语言文学、数学、地理学、生态学、环境科学与工程"},{"id":24,"name":"厦门大学","province":"广东","category":"物理类","year":2026,"minScore":627,"minRank":11958,"groupNote":"校本部 209 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"厦门","tags":"985 · 211 · 双一流","tuitionMin":5460,"tuitionMax":6760,"tuitionNote":"一般专业 5460 元/年，飞行器设计与工程、飞行器动力工程 6760 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zs.xmu.edu.cn/info/1042/32922.htm","majors":"教育学、化学、海洋科学、生物学、生态学、统计学"},{"id":25,"name":"华南理工大学","province":"广东","category":"物理类","year":2026,"minScore":627,"minRank":12093,"groupNote":"校本部 209 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"广州","tags":"985 · 211 · 双一流","tuitionMin":6060,"tuitionMax":7660,"tuitionNote":"文科 6060 元/年，理工/外语/体育 6850 元/年，医学 7660 元/年；广州国际校区 95000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://admission.scut.edu.cn/2025/0529/c30824a592672/page.htm","majors":"化学、材料科学与工程、轻工技术与工程、食品科学与工程"},{"id":26,"name":"中山大学","province":"广东","category":"物理类","year":2026,"minScore":625,"minRank":13126,"groupNote":"校本部 216 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"广州","tags":"985 · 211 · 双一流","tuitionMin":5480,"tuitionMax":8000,"tuitionNote":"除音乐表演（10000 元/年）外，其他专业 5480–8000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://admission.sysu.edu.cn/f/newsCenter/article/3226f796e92244f0be67f4eced54cf83","majors":"哲学、数学、化学、生物学、生态学、材料科学与工程、临床医学、药学"},{"id":27,"name":"重庆大学","province":"广东","category":"物理类","year":2026,"minScore":623,"minRank":13986,"groupNote":"校本部 205 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"重庆","tags":"985 · 211 · 双一流","tuitionMin":4500,"tuitionMax":6875,"tuitionNote":"各专业（类）4500–6875 元/年（预收）；软件工程等第三、四学年 15000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zhaosheng.cqu.edu.cn/pub/desktopend/contentpage/1164","majors":"机械工程、电气工程、土木工程"},{"id":28,"name":"四川大学","province":"广东","category":"物理类","year":2026,"minScore":621,"minRank":15322,"groupNote":"校本部 213 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"成都","tags":"985 · 211 · 双一流","tuitionMin":4800,"tuitionMax":7250,"tuitionNote":"历史学 4800 元/年，文科 6000 元/年，理工 6500 元/年，医学 7250 元/年（2025 年招生信息）","tuitionSourceUrl":"https://global.scu.edu.cn/?channel/492/508/567/3972","majors":"数学、化学、材料科学与工程、基础医学、口腔医学、护理学"},{"id":29,"name":"湖南大学","province":"广东","category":"物理类","year":2026,"minScore":621,"minRank":15272,"groupNote":"校本部 205 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"长沙","tags":"985 · 211 · 双一流","tuitionMin":5300,"tuitionMax":7800,"tuitionNote":"文史哲理 5300 元/年，经法教管 5500 元/年，工科 6500 元/年，医类 7800 元/年（2025 年招生章程）","tuitionSourceUrl":"https://m.gk100.com/daxueku/zhangcheng_297_41648.htm","majors":"化学、机械工程、电气工程"},{"id":30,"name":"中南大学","province":"广东","category":"物理类","year":2026,"minScore":618,"minRank":16633,"groupNote":"校本部 210 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"长沙","tags":"985 · 211 · 双一流","tuitionMin":3600,"tuitionMax":7800,"tuitionNote":"地质类 3600 元/年，文史类 5300 元/年，经管 5500 元/年，工科 6500 元/年，医学 7800 元/年（2025 年本科新生学费标准）","tuitionSourceUrl":"https://xxgk.csu.edu.cn/__local/5/FA/21/D1F56A4A8F3E5E7D0FFFF5626AB_48339EFB_38FBE.pdf","majors":"数学、材料科学与工程、冶金工程、矿业工程、交通运输工程"},{"id":31,"name":"山东大学","province":"广东","category":"物理类","year":2026,"minScore":617,"minRank":17427,"groupNote":"校本部 205 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"济南","tags":"985 · 211 · 双一流","tuitionMin":5280,"tuitionMax":7920,"tuitionNote":"学分制收费，各专业一般约 5280–7920 元/年；软件学院、集成电路学院约 12000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://www.bkzs.sdu.edu.cn/info/1028/2490.htm","majors":"中国语言文学、数学、化学、临床医学"},{"id":32,"name":"中国农业大学","province":"广东","category":"物理类","year":2026,"minScore":613,"minRank":19875,"groupNote":"校本部 212 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":null,"tuitionMax":null,"tuitionNote":"","tuitionSourceUrl":"","majors":""},{"id":33,"name":"中国海洋大学","province":"广东","category":"物理类","year":2026,"minScore":609,"minRank":23292,"groupNote":"校本部 211 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"青岛","tags":"985 · 211 · 双一流","tuitionMin":5280,"tuitionMax":7920,"tuitionNote":"文科 5280 元/年、理工 6600 元/年、药学 7920 元/年；中外合作专业 5.2 万–9.8 万元/年（2026 年山东招生计划）","tuitionSourceUrl":"https://www.6617.com/p_649965683.html","majors":"海洋科学、水产"},{"id":34,"name":"吉林大学","province":"广东","category":"物理类","year":2026,"minScore":608,"minRank":23668,"groupNote":"校本部 211 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"长春","tags":"985 · 211 · 双一流","tuitionMin":4950,"tuitionMax":7080,"tuitionNote":"普通专业 4950–6830 元/年，医学类 7080 元/年（2025 年招生章程）","tuitionSourceUrl":"https://jilin.eol.cn/jlgd/202505/t20250529_2671686.shtml","majors":"考古学、数学、物理学、化学、生物学、材料科学与工程"},{"id":35,"name":"中央民族大学","province":"广东","category":"物理类","year":2026,"minScore":608,"minRank":23578,"groupNote":"校本部 204 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":null,"tuitionMax":null,"tuitionNote":"","tuitionSourceUrl":"","majors":""},{"id":36,"name":"东北大学","province":"广东","category":"物理类","year":2026,"minScore":607,"minRank":24821,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"沈阳","tags":"985 · 211 · 双一流","tuitionMin":null,"tuitionMax":null,"tuitionNote":"","tuitionSourceUrl":"","majors":""},{"id":37,"name":"兰州大学","province":"广东","category":"物理类","year":2026,"minScore":606,"minRank":25295,"groupNote":"校本部 221 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"兰州","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":6200,"tuitionNote":"哲学/历史/中文 5000 元/年，经法教管文 5500 元/年，理工农 5800 元/年，医学 6200 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gansu.eol.cn/gsgd/202505/t20250529_2671727.shtml","majors":"化学、大气科学、生态学、草学"},{"id":38,"name":"西北农林科技大学","province":"广东","category":"物理类","year":2026,"minScore":598,"minRank":32299,"groupNote":"校本部 216 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"杨凌","tags":"985 · 211 · 双一流","tuitionMin":null,"tuitionMax":null,"tuitionNote":"","tuitionSourceUrl":"","majors":""},{"id":39,"name":"暨南大学","province":"广东","category":"物理类","year":2026,"minScore":594,"minRank":35940,"groupNote":"最低专业组","sourceName":"2026 年广东本科批投档数据报道（城市学校网）","sourceUrl":"https://www.szxuexiao.com/news/html/2026/07/3842.html","city":"广州","tags":"211 · 双一流","tuitionMin":6060,"tuitionMax":7660,"tuitionNote":"文史/财经/管理 6060 元/年，理工/外语/体育 6850 元/年，医药学 7660 元/年；伯明翰大学联合学院 100000 元/年（2025 年招生章程）","tuitionSourceUrl":"http://zsb.jnu.edu.cn/2025/0530/c40320a837360/page.htm","majors":"药学"},{"id":40,"name":"北京大学","province":"广东","category":"历史类","year":2026,"minScore":660,"minRank":29,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5300,"tuitionNote":"校本部多数专业 5000 元/年，理科试验班、计算机类、电子信息类等 5300 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/daxue/202506/t20250609_2673555.shtml","majors":"数学、物理学、化学、生物学、计算机科学与技术、法学、中国语言文学、临床医学"},{"id":41,"name":"清华大学","province":"广东","category":"历史类","year":2026,"minScore":666,"minRank":18,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5000,"tuitionNote":"普通专业 5000 元/年；美术学类、设计学类 10000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/daxue/202506/t20250609_2673562.shtml","majors":"数学、物理学、计算机科学与技术、机械工程、电气工程、建筑学、土木工程、工商管理"},{"id":42,"name":"上海交通大学","province":"广东","category":"历史类","year":2026,"minScore":655,"minRank":52,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":6500,"tuitionMax":7400,"tuitionNote":"大部分本科专业 6500–7400 元/年；浦江国际学院、巴黎卓越工程师学院 6.5 万–7.5 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/shang_hai/dongtai/202506/t20250606_2673083.shtml","majors":"数学、物理学、机械工程、材料科学与工程、电子科学与技术、计算机科学与技术、临床医学、船舶与海洋工程"},{"id":43,"name":"复旦大学","province":"广东","category":"历史类","year":2026,"minScore":648,"minRank":128,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":6500,"tuitionMax":8140,"tuitionNote":"按学分收费，按学年预收 6500–8140 元/年（2025 年招生章程）","tuitionSourceUrl":"https://shmc.fudan.edu.cn/news/2025/0525/c1897a145499/page.htm","majors":"哲学、数学、物理学、化学、生物学、临床医学、药学、集成电路科学与工程"},{"id":44,"name":"中国人民大学","province":"广东","category":"历史类","year":2026,"minScore":645,"minRank":164,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":6000,"tuitionNote":"多数专业 5000 元/年，外语类 6000 元/年；中法学院 70000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/daxue/202506/t20250609_2673560.shtml","majors":"哲学、理论经济学、应用经济学、法学、政治学、社会学、马克思主义理论、新闻传播学"},{"id":45,"name":"南京大学","province":"广东","category":"历史类","year":2026,"minScore":639,"minRank":270,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"南京","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":7480,"tuitionNote":"文科 5200 元/年、理科 5500 元/年、工科 5800 元/年，医学及省优势学科上浮后最高 7480 元/年（2025 年招生章程）","tuitionSourceUrl":"https://www.eol.cn/jiangsu/jsgd/202505/t20250530_2671880.shtml","majors":"哲学、物理学、化学、天文学、大气科学、生物学、计算机科学与技术、图书情报与档案管理"},{"id":46,"name":"浙江大学","province":"广东","category":"历史类","year":2026,"minScore":638,"minRank":275,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"杭州","tags":"985 · 211 · 双一流","tuitionMin":5300,"tuitionMax":6000,"tuitionNote":"其他专业 5300 元/年，农林 5500 元/年，工科/医学 6000 元/年，部分专业上浮 15%；海宁国际校区 16 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://hwyst.hangzhou.com.cn/xwfb/content/2025-06/06/content_9010872.htm","majors":"化学、生物学、机械工程、光学工程、材料科学与工程、计算机科学与技术、临床医学、软件工程"},{"id":47,"name":"北京航空航天大学","province":"广东","category":"历史类","year":2026,"minScore":631,"minRank":496,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5500,"tuitionNote":"社会科学试验班 5000 元/年，其他专业 5500 元/年；软件工程三、四年级 15000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zs.buaa.edu.cn/info/1047/3327.htm","majors":"力学、仪器科学与技术、材料科学与工程、控制科学与工程、计算机科学与技术、航空宇航科学与技术、软件工程、交通运输工程"},{"id":48,"name":"同济大学","province":"广东","category":"历史类","year":2026,"minScore":626,"minRank":662,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":6500,"tuitionMax":8100,"tuitionNote":"文科 6500–7100 元/年，理工 7000–7700 元/年，医学 7400–8100 元/年（2025 年新生缴费标准）","tuitionSourceUrl":"http://www.gaosan.com/gaokao/629083.html","majors":"生物学、建筑学、土木工程、测绘科学与技术、环境科学与工程、城乡规划学、风景园林学、设计学"},{"id":49,"name":"武汉大学","province":"广东","category":"历史类","year":2026,"minScore":625,"minRank":735,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"武汉","tags":"985 · 211 · 双一流","tuitionMin":4500,"tuitionMax":5850,"tuitionNote":"一般专业 4500 元/年，重点专业 5850 元/年；建筑学（中外合作办学）72000 元/年（2025 年分省招生计划）","tuitionSourceUrl":"https://www.gk100.com/read_205573577.htm","majors":"理论经济学、法学、化学、生物学、测绘科学与技术、口腔医学、图书情报与档案管理、水利工程"},{"id":50,"name":"北京师范大学","province":"广东","category":"历史类","year":2026,"minScore":623,"minRank":854,"groupNote":"校本部 213 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":4800,"tuitionMax":6000,"tuitionNote":"普通专业 4800–5400 元/年，外语类 6000 元/年；艺术类 8000–10000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/bei_jing/dongtai/202507/t20250710_2680148.shtml","majors":"哲学、教育学、心理学、中国语言文学、数学、地理学、生态学、环境科学与工程"},{"id":51,"name":"南开大学","province":"广东","category":"历史类","year":2026,"minScore":623,"minRank":844,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"天津","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":6200,"tuitionNote":"文科/经管类 5200 元/年，理工类 5800 元/年，医学类 6200 元/年（2025 年分省招生计划）","tuitionSourceUrl":"https://www.tezhaosheng.com/college323/special_plan/s41/","majors":"应用经济学、世界史、数学、化学、统计学、材料科学与工程"},{"id":52,"name":"厦门大学","province":"广东","category":"历史类","year":2026,"minScore":618,"minRank":1155,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"厦门","tags":"985 · 211 · 双一流","tuitionMin":5460,"tuitionMax":6760,"tuitionNote":"一般专业 5460 元/年，飞行器设计与工程、飞行器动力工程 6760 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zs.xmu.edu.cn/info/1042/32922.htm","majors":"教育学、化学、海洋科学、生物学、生态学、统计学"},{"id":53,"name":"中山大学","province":"广东","category":"历史类","year":2026,"minScore":615,"minRank":1446,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"广州","tags":"985 · 211 · 双一流","tuitionMin":5480,"tuitionMax":8000,"tuitionNote":"除音乐表演（10000 元/年）外，其他专业 5480–8000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://admission.sysu.edu.cn/f/newsCenter/article/3226f796e92244f0be67f4eced54cf83","majors":"哲学、数学、化学、生物学、生态学、材料科学与工程、临床医学、药学"},{"id":54,"name":"东南大学","province":"广东","category":"历史类","year":2026,"minScore":614,"minRank":1532,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"南京","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":7480,"tuitionNote":"文科 5200 元/年、理科 5800 元/年、工科 6380 元/年、医科 7480 元/年（2025 年收费公示）","tuitionSourceUrl":"http://xxgk.seu.edu.cn/2024/1206/c10817a513889/page.htm","majors":"机械工程、材料科学与工程、电子科学与技术、信息与通信工程、计算机科学与技术、建筑学、土木工程、交通运输工程"},{"id":55,"name":"华东师范大学","province":"广东","category":"历史类","year":2026,"minScore":614,"minRank":1557,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":null,"tuitionMax":null,"tuitionNote":"","tuitionSourceUrl":"","majors":""},{"id":56,"name":"西安交通大学","province":"广东","category":"历史类","year":2026,"minScore":614,"minRank":1501,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"西安","tags":"985 · 211 · 双一流","tuitionMin":4250,"tuitionMax":7150,"tuitionNote":"哲学 4250 元/年，经法教文史管 5500 元/年，理/工/交叉 6600 元/年，医学 7150 元/年（2025 年招生章程）","tuitionSourceUrl":"http://zs.xjtu.edu.cn/info/1656/6750.htm","majors":"力学、机械工程、材料科学与工程、电气工程、控制科学与工程、管理科学与工程、工商管理、动力工程及工程热物理"},{"id":57,"name":"哈尔滨工业大学","province":"广东","category":"历史类","year":2026,"minScore":613,"minRank":1666,"groupNote":"深圳校区 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"哈尔滨","tags":"985 · 211 · 双一流","tuitionMin":5500,"tuitionMax":6230,"tuitionNote":"校本部、威海校区 5500 元/年，深圳校区 6230 元/年；软件工程后两年 15000 元/年（2025 年招生专业目录）","tuitionSourceUrl":"https://www.tezhaosheng.com/college328/special_plan/s64/","majors":"力学、机械工程、材料科学与工程、控制科学与工程、计算机科学与技术、土木工程、航空宇航科学与技术、环境科学与工程"},{"id":58,"name":"北京理工大学","province":"广东","category":"历史类","year":2026,"minScore":611,"minRank":1838,"groupNote":"校本部 205 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":6000,"tuitionNote":"经管、法学等 5000 元/年，其余 5500 元/年，外语类 6000 元/年；中外合作专业 5.7 万–7.8 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/bei_jing/dongtai/202507/t20250710_2680071.shtml","majors":"物理学、材料科学与工程、控制科学与工程、兵器科学与技术"},{"id":59,"name":"华中科技大学","province":"广东","category":"历史类","year":2026,"minScore":609,"minRank":2026,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"武汉","tags":"985 · 211 · 双一流","tuitionMin":4500,"tuitionMax":5850,"tuitionNote":"普通专业 4500–5850 元/年；软件工程第三、四学年 16000 元/年（2025 年招生章程）","tuitionSourceUrl":"http://m.wh.bendibao.com/edu/187651.shtm","majors":"机械工程、光学工程、材料科学与工程、电气工程、计算机科学与技术、基础医学、临床医学、公共卫生与预防医学"},{"id":60,"name":"华南理工大学","province":"广东","category":"历史类","year":2026,"minScore":608,"minRank":2193,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"广州","tags":"985 · 211 · 双一流","tuitionMin":6060,"tuitionMax":7660,"tuitionNote":"文科 6060 元/年，理工/外语/体育 6850 元/年，医学 7660 元/年；广州国际校区 95000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://admission.scut.edu.cn/2025/0529/c30824a592672/page.htm","majors":"化学、材料科学与工程、轻工技术与工程、食品科学与工程"},{"id":61,"name":"天津大学","province":"广东","category":"历史类","year":2026,"minScore":606,"minRank":2466,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"天津","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":6200,"tuitionNote":"普通专业 5200–6200 元/年；软件工程后两年 14000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zs.tju.edu.cn/info/1116/2509.htm","majors":"化学、材料科学与工程、动力工程及工程热物理、化学工程与技术、管理科学与工程"},{"id":62,"name":"中南大学","province":"广东","category":"历史类","year":2026,"minScore":606,"minRank":2463,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"长沙","tags":"985 · 211 · 双一流","tuitionMin":3600,"tuitionMax":7800,"tuitionNote":"地质类 3600 元/年，文史类 5300 元/年，经管 5500 元/年，工科 6500 元/年，医学 7800 元/年（2025 年本科新生学费标准）","tuitionSourceUrl":"https://xxgk.csu.edu.cn/__local/5/FA/21/D1F56A4A8F3E5E7D0FFFF5626AB_48339EFB_38FBE.pdf","majors":"数学、材料科学与工程、冶金工程、矿业工程、交通运输工程"},{"id":63,"name":"湖南大学","province":"广东","category":"历史类","year":2026,"minScore":604,"minRank":2744,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"长沙","tags":"985 · 211 · 双一流","tuitionMin":5300,"tuitionMax":7800,"tuitionNote":"文史哲理 5300 元/年，经法教管 5500 元/年，工科 6500 元/年，医类 7800 元/年（2025 年招生章程）","tuitionSourceUrl":"https://m.gk100.com/daxueku/zhangcheng_297_41648.htm","majors":"化学、机械工程、电气工程"},{"id":64,"name":"电子科技大学","province":"广东","category":"历史类","year":2026,"minScore":603,"minRank":2833,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"成都","tags":"985 · 211 · 双一流","tuitionMin":6000,"tuitionMax":7200,"tuitionNote":"文科/外语/经管 6000 元/年，理工 6500 元/年，临床医学 7200 元/年；中外合作（格拉斯哥学院）100000 元/年（2026 年本科招生专业目录）","tuitionSourceUrl":"https://www.xinshinet.com/cyzd/17508.html","majors":"电子科学与技术、信息与通信工程"},{"id":65,"name":"山东大学","province":"广东","category":"历史类","year":2026,"minScore":602,"minRank":2982,"groupNote":"校本部 207 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"济南","tags":"985 · 211 · 双一流","tuitionMin":5280,"tuitionMax":7920,"tuitionNote":"学分制收费，各专业一般约 5280–7920 元/年；软件学院、集成电路学院约 12000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://www.bkzs.sdu.edu.cn/info/1028/2490.htm","majors":"中国语言文学、数学、化学、临床医学"},{"id":66,"name":"中央民族大学","province":"广东","category":"历史类","year":2026,"minScore":600,"minRank":3299,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":null,"tuitionMax":null,"tuitionNote":"","tuitionSourceUrl":"","majors":""},{"id":67,"name":"吉林大学","province":"广东","category":"历史类","year":2026,"minScore":598,"minRank":3645,"groupNote":"校本部 202 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"长春","tags":"985 · 211 · 双一流","tuitionMin":4950,"tuitionMax":7080,"tuitionNote":"普通专业 4950–6830 元/年，医学类 7080 元/年（2025 年招生章程）","tuitionSourceUrl":"https://jilin.eol.cn/jlgd/202505/t20250529_2671686.shtml","majors":"考古学、数学、物理学、化学、生物学、材料科学与工程"},{"id":68,"name":"西北工业大学","province":"广东","category":"历史类","year":2026,"minScore":595,"minRank":4083,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"西安","tags":"985 · 211 · 双一流","tuitionMin":5250,"tuitionMax":6600,"tuitionNote":"文科 5500 元/年，理工 5250–6600 元/年；中外合作专业 7 万–9 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://shaanxi.eol.cn/shxgd/202506/t20250603_2672314.shtml","majors":"机械工程、材料科学与工程、航空宇航科学与技术"},{"id":69,"name":"大连理工大学","province":"广东","category":"历史类","year":2026,"minScore":594,"minRank":4244,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"大连","tags":"985 · 211 · 双一流","tuitionMin":5760,"tuitionMax":6240,"tuitionNote":"哲学、新闻传播类 5760 元/年，多数理工/经管类 6240 元/年；软件工程前两年 5200 元/年（2024 年教育收费公示）","tuitionSourceUrl":"https://info.dlut.edu.cn/__local/7/40/34/0C28E3B6AF907FC446E01873992_61C0F1EE_32B29.pdf","majors":"力学、机械工程、化学工程与技术"},{"id":70,"name":"兰州大学","province":"广东","category":"历史类","year":2026,"minScore":594,"minRank":4442,"groupNote":"校本部 206 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"兰州","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":6200,"tuitionNote":"哲学/历史/中文 5000 元/年，经法教管文 5500 元/年，理工农 5800 元/年，医学 6200 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gansu.eol.cn/gsgd/202505/t20250529_2671727.shtml","majors":"化学、大气科学、生态学、草学"},{"id":71,"name":"中国海洋大学","province":"广东","category":"历史类","year":2026,"minScore":593,"minRank":4601,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"青岛","tags":"985 · 211 · 双一流","tuitionMin":5280,"tuitionMax":7920,"tuitionNote":"文科 5280 元/年、理工 6600 元/年、药学 7920 元/年；中外合作专业 5.2 万–9.8 万元/年（2026 年山东招生计划）","tuitionSourceUrl":"https://www.6617.com/p_649965683.html","majors":"海洋科学、水产"},{"id":72,"name":"中国农业大学","province":"广东","category":"历史类","year":2026,"minScore":593,"minRank":4547,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":null,"tuitionMax":null,"tuitionNote":"","tuitionSourceUrl":"","majors":""},{"id":73,"name":"西北农林科技大学","province":"广东","category":"历史类","year":2026,"minScore":590,"minRank":5155,"groupNote":"校本部 201 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"杨凌","tags":"985 · 211 · 双一流","tuitionMin":null,"tuitionMax":null,"tuitionNote":"","tuitionSourceUrl":"","majors":""},{"id":74,"name":"暨南大学","province":"广东","category":"历史类","year":2026,"minScore":587,"minRank":5820,"groupNote":"最低专业组","sourceName":"2026 年广东本科批投档数据报道（城市学校网）","sourceUrl":"https://www.szxuexiao.com/news/html/2026/07/3842.html","city":"广州","tags":"211 · 双一流","tuitionMin":6060,"tuitionMax":7660,"tuitionNote":"文史/财经/管理 6060 元/年，理工/外语/体育 6850 元/年，医药学 7660 元/年；伯明翰大学联合学院 100000 元/年（2025 年招生章程）","tuitionSourceUrl":"http://zsb.jnu.edu.cn/2025/0530/c40320a837360/page.htm","majors":"药学"},{"id":75,"name":"四川大学","province":"广东","category":"历史类","year":2026,"minScore":586,"minRank":6056,"groupNote":"校本部 203 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"成都","tags":"985 · 211 · 双一流","tuitionMin":4800,"tuitionMax":7250,"tuitionNote":"历史学 4800 元/年，文科 6000 元/年，理工 6500 元/年，医学 7250 元/年（2025 年招生信息）","tuitionSourceUrl":"https://global.scu.edu.cn/?channel/492/508/567/3972","majors":"数学、化学、材料科学与工程、基础医学、口腔医学、护理学"},{"id":76,"name":"重庆大学","province":"广东","category":"历史类","year":2026,"minScore":586,"minRank":6012,"groupNote":"校本部 216 组","sourceName":"2026 年广东 985 院校本科批投档数据汇总（家长交流社区转录）","sourceUrl":"https://www.parentshome.cn/article/79535.html","city":"重庆","tags":"985 · 211 · 双一流","tuitionMin":4500,"tuitionMax":6875,"tuitionNote":"各专业（类）4500–6875 元/年（预收）；软件工程等第三、四学年 15000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zhaosheng.cqu.edu.cn/pub/desktopend/contentpage/1164","majors":"机械工程、电气工程、土木工程"},{"id":77,"name":"清华大学","province":"河北","category":"物理类","year":2026,"minScore":695,"minRank":83,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5000,"tuitionNote":"普通专业 5000 元/年；美术学类、设计学类 10000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/daxue/202506/t20250609_2673562.shtml","majors":"数学、物理学、计算机科学与技术、机械工程、电气工程、建筑学、土木工程、工商管理"},{"id":78,"name":"北京大学","province":"河北","category":"物理类","year":2026,"minScore":693,"minRank":111,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5300,"tuitionNote":"校本部多数专业 5000 元/年，理科试验班、计算机类、电子信息类等 5300 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/daxue/202506/t20250609_2673555.shtml","majors":"数学、物理学、化学、生物学、计算机科学与技术、法学、中国语言文学、临床医学"},{"id":79,"name":"上海交通大学","province":"河北","category":"物理类","year":2026,"minScore":688,"minRank":228,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":6500,"tuitionMax":7400,"tuitionNote":"大部分本科专业 6500–7400 元/年；浦江国际学院、巴黎卓越工程师学院 6.5 万–7.5 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/shang_hai/dongtai/202506/t20250606_2673083.shtml","majors":"数学、物理学、机械工程、材料科学与工程、电子科学与技术、计算机科学与技术、临床医学、船舶与海洋工程"},{"id":80,"name":"复旦大学","province":"河北","category":"物理类","year":2026,"minScore":685,"minRank":326,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":6500,"tuitionMax":8140,"tuitionNote":"按学分收费，按学年预收 6500–8140 元/年（2025 年招生章程）","tuitionSourceUrl":"https://shmc.fudan.edu.cn/news/2025/0525/c1897a145499/page.htm","majors":"哲学、数学、物理学、化学、生物学、临床医学、药学、集成电路科学与工程"},{"id":81,"name":"浙江大学","province":"河北","category":"物理类","year":2026,"minScore":685,"minRank":326,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"杭州","tags":"985 · 211 · 双一流","tuitionMin":5300,"tuitionMax":6000,"tuitionNote":"其他专业 5300 元/年，农林 5500 元/年，工科/医学 6000 元/年，部分专业上浮 15%；海宁国际校区 16 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://hwyst.hangzhou.com.cn/xwfb/content/2025-06/06/content_9010872.htm","majors":"化学、生物学、机械工程、光学工程、材料科学与工程、计算机科学与技术、临床医学、软件工程"},{"id":82,"name":"中国科学技术大学","province":"河北","category":"物理类","year":2026,"minScore":683,"minRank":402,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"合肥","tags":"985 · 211 · 双一流","tuitionMin":4800,"tuitionMax":4800,"tuitionNote":"学费统一 4800 元/学年（2025 年招生章程）","tuitionSourceUrl":"https://www.eol.cn/anhui/ahgd/202506/t20250605_2672890.shtml","majors":"数学、物理学、化学、天文学、生物学、材料科学与工程、计算机科学与技术、核科学与技术"},{"id":83,"name":"南京大学","province":"河北","category":"物理类","year":2026,"minScore":679,"minRank":578,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"南京","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":7480,"tuitionNote":"文科 5200 元/年、理科 5500 元/年、工科 5800 元/年，医学及省优势学科上浮后最高 7480 元/年（2025 年招生章程）","tuitionSourceUrl":"https://www.eol.cn/jiangsu/jsgd/202505/t20250530_2671880.shtml","majors":"哲学、物理学、化学、天文学、大气科学、生物学、计算机科学与技术、图书情报与档案管理"},{"id":84,"name":"北京航空航天大学","province":"河北","category":"物理类","year":2026,"minScore":675,"minRank":852,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5500,"tuitionNote":"社会科学试验班 5000 元/年，其他专业 5500 元/年；软件工程三、四年级 15000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zs.buaa.edu.cn/info/1047/3327.htm","majors":"力学、仪器科学与技术、材料科学与工程、控制科学与工程、计算机科学与技术、航空宇航科学与技术、软件工程、交通运输工程"},{"id":85,"name":"电子科技大学","province":"河北","category":"物理类","year":2026,"minScore":657,"minRank":3041,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"成都","tags":"985 · 211 · 双一流","tuitionMin":6000,"tuitionMax":7200,"tuitionNote":"文科/外语/经管 6000 元/年，理工 6500 元/年，临床医学 7200 元/年；中外合作（格拉斯哥学院）100000 元/年（2026 年本科招生专业目录）","tuitionSourceUrl":"https://www.xinshinet.com/cyzd/17508.html","majors":"电子科学与技术、信息与通信工程"},{"id":86,"name":"南开大学","province":"河北","category":"物理类","year":2026,"minScore":653,"minRank":3853,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"天津","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":6200,"tuitionNote":"文科/经管类 5200 元/年，理工类 5800 元/年，医学类 6200 元/年（2025 年分省招生计划）","tuitionSourceUrl":"https://www.tezhaosheng.com/college323/special_plan/s41/","majors":"应用经济学、世界史、数学、化学、统计学、材料科学与工程"},{"id":87,"name":"同济大学","province":"河北","category":"物理类","year":2026,"minScore":649,"minRank":4748,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"上海","tags":"985 · 211 · 双一流","tuitionMin":6500,"tuitionMax":8100,"tuitionNote":"文科 6500–7100 元/年，理工 7000–7700 元/年，医学 7400–8100 元/年（2025 年新生缴费标准）","tuitionSourceUrl":"http://www.gaosan.com/gaokao/629083.html","majors":"生物学、建筑学、土木工程、测绘科学与技术、环境科学与工程、城乡规划学、风景园林学、设计学"},{"id":88,"name":"厦门大学","province":"河北","category":"物理类","year":2026,"minScore":647,"minRank":5256,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"厦门","tags":"985 · 211 · 双一流","tuitionMin":5460,"tuitionMax":6760,"tuitionNote":"一般专业 5460 元/年，飞行器设计与工程、飞行器动力工程 6760 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zs.xmu.edu.cn/info/1042/32922.htm","majors":"教育学、化学、海洋科学、生物学、生态学、统计学"},{"id":89,"name":"天津大学","province":"河北","category":"物理类","year":2026,"minScore":640,"minRank":7230,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"天津","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":6200,"tuitionNote":"普通专业 5200–6200 元/年；软件工程后两年 14000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zs.tju.edu.cn/info/1116/2509.htm","majors":"化学、材料科学与工程、动力工程及工程热物理、化学工程与技术、管理科学与工程"},{"id":90,"name":"南京理工大学","province":"河北","category":"物理类","year":2026,"minScore":640,"minRank":7230,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"南京","tags":"211 · 双一流","tuitionMin":5200,"tuitionMax":5800,"tuitionNote":"文科 5200 元/年、理科 5500 元/年、工科 5800 元/年，省优势学科专业上浮 10%（2025 年招生章程）","tuitionSourceUrl":"http://m.vgaokao.com/html/55/55894.html","majors":"兵器科学与技术"},{"id":91,"name":"东南大学","province":"河北","category":"物理类","year":2026,"minScore":634,"minRank":9476,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"南京","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":7480,"tuitionNote":"文科 5200 元/年、理科 5800 元/年、工科 6380 元/年、医科 7480 元/年（2025 年收费公示）","tuitionSourceUrl":"http://xxgk.seu.edu.cn/2024/1206/c10817a513889/page.htm","majors":"机械工程、材料科学与工程、电子科学与技术、信息与通信工程、计算机科学与技术、建筑学、土木工程、交通运输工程"},{"id":92,"name":"西北工业大学","province":"河北","category":"物理类","year":2026,"minScore":628,"minRank":12017,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"西安","tags":"985 · 211 · 双一流","tuitionMin":5250,"tuitionMax":6600,"tuitionNote":"文科 5500 元/年，理工 5250–6600 元/年；中外合作专业 7 万–9 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://shaanxi.eol.cn/shxgd/202506/t20250603_2672314.shtml","majors":"机械工程、材料科学与工程、航空宇航科学与技术"},{"id":93,"name":"西安交通大学","province":"河北","category":"历史类","year":2026,"minScore":641,"minRank":646,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"西安","tags":"985 · 211 · 双一流","tuitionMin":4250,"tuitionMax":7150,"tuitionNote":"哲学 4250 元/年，经法教文史管 5500 元/年，理/工/交叉 6600 元/年，医学 7150 元/年（2025 年招生章程）","tuitionSourceUrl":"http://zs.xjtu.edu.cn/info/1656/6750.htm","majors":"力学、机械工程、材料科学与工程、电气工程、控制科学与工程、管理科学与工程、工商管理、动力工程及工程热物理"},{"id":94,"name":"哈尔滨工业大学","province":"河北","category":"历史类","year":2026,"minScore":634,"minRank":1037,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"哈尔滨","tags":"985 · 211 · 双一流","tuitionMin":5500,"tuitionMax":6230,"tuitionNote":"校本部、威海校区 5500 元/年，深圳校区 6230 元/年；软件工程后两年 15000 元/年（2025 年招生专业目录）","tuitionSourceUrl":"https://www.tezhaosheng.com/college328/special_plan/s64/","majors":"力学、机械工程、材料科学与工程、控制科学与工程、计算机科学与技术、土木工程、航空宇航科学与技术、环境科学与工程"},{"id":95,"name":"重庆大学","province":"河北","category":"历史类","year":2026,"minScore":630,"minRank":1346,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"重庆","tags":"985 · 211 · 双一流","tuitionMin":4500,"tuitionMax":6875,"tuitionNote":"各专业（类）4500–6875 元/年（预收）；软件工程等第三、四学年 15000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://zhaosheng.cqu.edu.cn/pub/desktopend/contentpage/1164","majors":"机械工程、电气工程、土木工程"},{"id":96,"name":"华中科技大学","province":"河北","category":"历史类","year":2026,"minScore":626,"minRank":1741,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"武汉","tags":"985 · 211 · 双一流","tuitionMin":4500,"tuitionMax":5850,"tuitionNote":"普通专业 4500–5850 元/年；软件工程第三、四学年 16000 元/年（2025 年招生章程）","tuitionSourceUrl":"http://m.wh.bendibao.com/edu/187651.shtm","majors":"机械工程、光学工程、材料科学与工程、电气工程、计算机科学与技术、基础医学、临床医学、公共卫生与预防医学"},{"id":97,"name":"大连理工大学","province":"河北","category":"历史类","year":2026,"minScore":617,"minRank":2799,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"大连","tags":"985 · 211 · 双一流","tuitionMin":5760,"tuitionMax":6240,"tuitionNote":"哲学、新闻传播类 5760 元/年，多数理工/经管类 6240 元/年；软件工程前两年 5200 元/年（2024 年教育收费公示）","tuitionSourceUrl":"https://info.dlut.edu.cn/__local/7/40/34/0C28E3B6AF907FC446E01873992_61C0F1EE_32B29.pdf","majors":"力学、机械工程、化学工程与技术"},{"id":98,"name":"南京航空航天大学","province":"河北","category":"历史类","year":2026,"minScore":616,"minRank":2926,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"南京","tags":"211 · 双一流","tuitionMin":5200,"tuitionMax":5800,"tuitionNote":"文科 5200 元/年、理科 5500 元/年、工科 5800 元/年，省优势学科专业上浮 10%（2024 年章程同标准）","tuitionSourceUrl":"https://www.chinaschool.com.cn/i_region/i_10_jiangsu/a_4/2024/zhangcheng-2024.html","majors":"力学、控制科学与工程、航空宇航科学与技术"},{"id":99,"name":"北京化工大学","province":"河北","category":"历史类","year":2026,"minScore":613,"minRank":3405,"groupNote":"最低专业组","sourceName":"2026 年河北投档数据（6617 与高考100 两表分数一致、位次配对）","sourceUrl":"https://www.6617.com/p_1650616185.html","city":"北京","tags":"211 · 双一流","tuitionMin":5000,"tuitionMax":5000,"tuitionNote":"普通专业 5000 元/年；中外合作专业 6 万–7 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/bei_jing/dongtai/202507/t20250710_2680079.shtml","majors":"化学工程与技术"},{"id":100,"name":"清华大学","province":"山东","category":"综合","year":2026,"minScore":null,"minRank":419,"groupNote":"最低位次（分数未核到）","sourceName":"2026 年山东 985 院校投档位次汇总（高考100）","sourceUrl":"https://www.gk100.com/read_478033797.htm","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5000,"tuitionNote":"普通专业 5000 元/年；美术学类、设计学类 10000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/daxue/202506/t20250609_2673562.shtml","majors":"数学、物理学、计算机科学与技术、机械工程、电气工程、建筑学、土木工程、工商管理"},{"id":101,"name":"北京大学","province":"山东","category":"综合","year":2026,"minScore":null,"minRank":681,"groupNote":"最低位次（分数未核到）","sourceName":"2026 年山东 985 院校投档位次汇总（高考100）","sourceUrl":"https://www.gk100.com/read_478033797.htm","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":5300,"tuitionNote":"校本部多数专业 5000 元/年，理科试验班、计算机类、电子信息类等 5300 元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/daxue/202506/t20250609_2673555.shtml","majors":"数学、物理学、化学、生物学、计算机科学与技术、法学、中国语言文学、临床医学"},{"id":102,"name":"中国科学技术大学","province":"山东","category":"综合","year":2026,"minScore":null,"minRank":1337,"groupNote":"最低位次（分数未核到）","sourceName":"2026 年山东 985 院校投档位次汇总（高考100）","sourceUrl":"https://www.gk100.com/read_478033797.htm","city":"合肥","tags":"985 · 211 · 双一流","tuitionMin":4800,"tuitionMax":4800,"tuitionNote":"学费统一 4800 元/学年（2025 年招生章程）","tuitionSourceUrl":"https://www.eol.cn/anhui/ahgd/202506/t20250605_2672890.shtml","majors":"数学、物理学、化学、天文学、生物学、材料科学与工程、计算机科学与技术、核科学与技术"},{"id":103,"name":"南京大学","province":"山东","category":"综合","year":2026,"minScore":null,"minRank":8232,"groupNote":"最低位次（分数未核到）","sourceName":"2026 年山东 985 院校投档位次汇总（高考100）","sourceUrl":"https://www.gk100.com/read_478033797.htm","city":"南京","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":7480,"tuitionNote":"文科 5200 元/年、理科 5500 元/年、工科 5800 元/年，医学及省优势学科上浮后最高 7480 元/年（2025 年招生章程）","tuitionSourceUrl":"https://www.eol.cn/jiangsu/jsgd/202505/t20250530_2671880.shtml","majors":"哲学、物理学、化学、天文学、大气科学、生物学、计算机科学与技术、图书情报与档案管理"},{"id":104,"name":"哈尔滨工业大学（威海）","province":"山东","category":"综合","year":2026,"minScore":637,"minRank":8679,"groupNote":"威海校区","sourceName":"2026 年山东投档数据报道（网易）","sourceUrl":"https://www.163.com/dy/article/L4202QHO0516BMPB.html","city":"威海","tags":"985 · 211 · 双一流","tuitionMin":5500,"tuitionMax":6230,"tuitionNote":"校本部、威海校区 5500 元/年，深圳校区 6230 元/年；软件工程后两年 15000 元/年（2025 年招生专业目录）","tuitionSourceUrl":"https://www.tezhaosheng.com/college328/special_plan/s64/","majors":"力学、机械工程、材料科学与工程、控制科学与工程、计算机科学与技术、土木工程、航空宇航科学与技术、环境科学与工程"},{"id":105,"name":"南开大学","province":"山东","category":"综合","year":2026,"minScore":null,"minRank":9359,"groupNote":"最低位次（分数未核到）","sourceName":"2026 年山东 985 院校投档位次汇总（高考100）","sourceUrl":"https://www.gk100.com/read_478033797.htm","city":"天津","tags":"985 · 211 · 双一流","tuitionMin":5200,"tuitionMax":6200,"tuitionNote":"文科/经管类 5200 元/年，理工类 5800 元/年，医学类 6200 元/年（2025 年分省招生计划）","tuitionSourceUrl":"https://www.tezhaosheng.com/college323/special_plan/s41/","majors":"应用经济学、世界史、数学、化学、统计学、材料科学与工程"},{"id":106,"name":"北京理工大学","province":"山东","category":"综合","year":2026,"minScore":null,"minRank":11814,"groupNote":"最低位次（分数未核到）","sourceName":"2026 年山东 985 院校投档位次汇总（高考100）","sourceUrl":"https://www.gk100.com/read_478033797.htm","city":"北京","tags":"985 · 211 · 双一流","tuitionMin":5000,"tuitionMax":6000,"tuitionNote":"经管、法学等 5000 元/年，其余 5500 元/年，外语类 6000 元/年；中外合作专业 5.7 万–7.8 万元/年（2025 年招生章程）","tuitionSourceUrl":"https://gaokao.eol.cn/bei_jing/dongtai/202507/t20250710_2680071.shtml","majors":"物理学、材料科学与工程、控制科学与工程、兵器科学与技术"},{"id":107,"name":"山东大学","province":"山东","category":"综合","year":2026,"minScore":624,"minRank":14465,"groupNote":"校本部","sourceName":"2026 年山东投档数据报道（网易）","sourceUrl":"https://www.163.com/dy/article/L4202QHO0516BMPB.html","city":"济南","tags":"985 · 211 · 双一流","tuitionMin":5280,"tuitionMax":7920,"tuitionNote":"学分制收费，各专业一般约 5280–7920 元/年；软件学院、集成电路学院约 12000 元/年（2025 年招生章程）","tuitionSourceUrl":"https://www.bkzs.sdu.edu.cn/info/1028/2490.htm","majors":"中国语言文学、数学、化学、临床医学"},{"id":108,"name":"四川大学","province":"山东","category":"综合","year":2026,"minScore":null,"minRank":19184,"groupNote":"最低位次（分数未核到）","sourceName":"2026 年山东 985 院校投档位次汇总（高考100）","sourceUrl":"https://www.gk100.com/read_478033797.htm","city":"成都","tags":"985 · 211 · 双一流","tuitionMin":4800,"tuitionMax":7250,"tuitionNote":"历史学 4800 元/年，文科 6000 元/年，理工 6500 元/年，医学 7250 元/年（2025 年招生信息）","tuitionSourceUrl":"https://global.scu.edu.cn/?channel/492/508/567/3972","majors":"数学、化学、材料科学与工程、基础医学、口腔医学、护理学"},{"id":109,"name":"中国海洋大学","province":"山东","category":"综合","year":2026,"minScore":614,"minRank":20051,"groupNote":"校本部","sourceName":"2026 年山东投档数据报道（网易）","sourceUrl":"https://www.163.com/dy/article/L4202QHO0516BMPB.html","city":"青岛","tags":"985 · 211 · 双一流","tuitionMin":5280,"tuitionMax":7920,"tuitionNote":"文科 5280 元/年、理工 6600 元/年、药学 7920 元/年；中外合作专业 5.2 万–9.8 万元/年（2026 年山东招生计划）","tuitionSourceUrl":"https://www.6617.com/p_649965683.html","majors":"海洋科学、水产"},{"id":110,"name":"华中科技大学","province":"山东","category":"综合","year":2026,"minScore":null,"minRank":21475,"groupNote":"最低位次（分数未核到）","sourceName":"2026 年山东 985 院校投档位次汇总（高考100）","sourceUrl":"https://www.gk100.com/read_478033797.htm","city":"武汉","tags":"985 · 211 · 双一流","tuitionMin":4500,"tuitionMax":5850,"tuitionNote":"普通专业 4500–5850 元/年；软件工程第三、四学年 16000 元/年（2025 年招生章程）","tuitionSourceUrl":"http://m.wh.bendibao.com/edu/187651.shtm","majors":"机械工程、光学工程、材料科学与工程、电气工程、计算机科学与技术、基础医学、临床医学、公共卫生与预防医学"},{"id":111,"name":"湖南大学","province":"山东","category":"综合","year":2026,"minScore":575,"minRank":56410,"groupNote":"最低专业组","sourceName":"2026 年山东 985 院校投档位次汇总（高考100）","sourceUrl":"https://www.gk100.com/read_478033797.htm","city":"长沙","tags":"985 · 211 · 双一流","tuitionMin":5300,"tuitionMax":7800,"tuitionNote":"文史哲理 5300 元/年，经法教管 5500 元/年，工科 6500 元/年，医类 7800 元/年（2025 年招生章程）","tuitionSourceUrl":"https://m.gk100.com/daxueku/zhangcheng_297_41648.htm","majors":"化学、机械工程、电气工程"}];
+var MAJORS_SOURCE_URL = "https://gaojiao.bistu.edu.cn/tzgg/6c537ae718ea4e839fa67e20d4071de0.htm";
+var COVERED_PROVINCES = ["广东", "河北", "山东"];
+var PROVINCES = ["北京","天津","河北","山西","内蒙古","辽宁","吉林","黑龙江","上海","江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南","广东","广西","海南","重庆","四川","贵州","云南","西藏","陕西","甘肃","青海","宁夏","新疆"];
+var TRACKS = ["物理类","历史类","理科","文科","综合改革"];
+var BATCHES = ["本科提前批","本科批","高职专科批","其他批次"];
+var TIER_META = {
+chong: { label: "冲", word: "冲刺"},
+wen: { label: "稳", word: "稳妥"},
+bao: { label: "保", word: "保底"}
+};
+var TIER_ORDER = { chong: 0, wen: 1, bao: 2};
+var CHECKLIST = [
+{ key: "policy", step: "第一步 · 查政策", text: "已查阅本省当年招生录取政策、批次设置和投档规则（平行志愿 / 顺序志愿）"},
+{ key: "rank", step: "第二步 · 定位次", text: "已用本省一分一段表核对自己的全省位次，并记在上方档案里"},
+{ key: "catalog", step: "第三步 · 查目录", text: "已查阅本省《招生专业目录》，记下目标院校、专业组和专业代码"},
+{ key: "charter", step: "第三步 · 查目录", text: "已逐条看过目标院校的招生章程：录取规则、单科要求、身体条件限制"},
+{ key: "health", step: "第三步 · 查目录", text: "已对照自己的体检结论，避开受限的专业"},
+{ key: "draft", step: "第四步 · 拟草表", text: "志愿草表已按「冲—稳—保」排好顺序，梯度拉开且留有保底"},
+{ key: "adjust", step: "第四步 · 拟草表", text: "每个志愿「是否服从专业调剂」都已想清楚（不服从调剂有退档风险）"},
+{ key: "submit", step: "第五步 · 正式填报", text: "已在规定时间内到本省考试院系统正式填报，并重新登录核对确认状态"}
+];
+
+function esc(s) {
+return String(s == null? "": s).replace(/[&<>"']/g, function (c) {
+return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+});
+}
+function fmt(n) { return Number(n).toLocaleString("zh-CN");}
+function $(id) { return document.getElementById(id);}
+
+function categoryFor(province, track) {
+if (province === "山东") return "综合";
+if (track === "历史类" || track === "文科") return "历史类";
+if (track === "综合改革") return "综合";
+return "物理类";
+}
+
+// 分档优先按分数差：冲 = 最低投档分比考生高 1–10 分；高出 10 分以上不作推荐；
+// 稳 = 投档分不高于考生、且低不超过 10 分；保 = 低 10 分以上。
+// 缺分数（只有位次的行）时回退到位次比经验区间（92% / 108%）。
+function suggestTier(myRank, refRank, myScore, refScore) {
+if (myScore!= null && refScore!= null) {
+var diff = refScore - myScore;
+if (diff > 10) return null;
+if (diff >= 1) return "chong";
+if (diff >= -10) return "wen";
+return "bao";
+}
+if (!myRank ||!refRank) return null;
+var ratio = refRank / myRank;
+if (ratio <= 0.92) return "chong";
+if (ratio <= 1.08) return "wen";
+return "bao";
+}
+function isOutOfReach(myScore, refScore) {
+return myScore!= null && refScore!= null && refScore - myScore > 10;
+}
+
+/* ---------- 状态（仅本次打开期间有效，不保存） ---------- */
+var profile = { province: "", track: "", score: null, rank: null, batch: "", subjects: ""};
+var query = null; // { province, category, score, rank}
+var tierFilter = "all";
+var choices = [];
+var nextId = 1;
+var checkedKeys = {};
+var editingId = null;
+
+/* ---------- 初始化下拉 ---------- */
+function fillSelect(el, items) {
+var html = '<option value="">请选择</option>';
+items.forEach(function (x) { html += '<option value="' + esc(x) + '">' + esc(x) + "</option>";});
+el.innerHTML = html;
+}
+fillSelect($("f-province"), PROVINCES);
+fillSelect($("f-track"), TRACKS);
+fillSelect($("f-batch"), BATCHES);
+
+/* ---------- 第一步：查询 ---------- */
+$("profile-form").addEventListener("submit", function (e) {
+e.preventDefault();
+var scoreRaw = $("f-score").value.trim();
+var rankRaw = $("f-rank").value.trim();
+var scoreNum = scoreRaw === ""? null: Number(scoreRaw);
+var rankNum = rankRaw === ""? null: Number(rankRaw);
+var err = $("profile-error");
+if (scoreNum!== null && (!Number.isInteger(scoreNum) || scoreNum < 0 || scoreNum > 900)) {
+err.textContent = "分数请填 0–900 之间的整数。";
+err.classList.remove("hidden");
+return;
+}
+if (rankNum!== null && (!Number.isInteger(rankNum) || rankNum < 1)) {
+err.textContent = "位次请填正整数（名次越小越靠前）。";
+err.classList.remove("hidden");
+return;
+}
+err.classList.add("hidden");
+profile = {
+province: $("f-province").value,
+track: $("f-track").value,
+score: scoreNum,
+rank: rankNum,
+batch: $("f-batch").value,
+subjects: $("f-subjects").value.trim()
+};
+query = {
+province: profile.province,
+category: categoryFor(profile.province, profile.track),
+score: scoreNum,
+rank: rankNum
+};
+tierFilter = "all";
+renderRecommendations();
+renderChoices();
+var rec = $("rec-section");
+if (rec) rec.scrollIntoView({ behavior: "smooth", block: "start"});
+});
+
+/* ---------- 第二步：推荐 ---------- */
+function recData() {
+if (!query) return null;
+var covered = COVERED_PROVINCES.indexOf(query.province)!== -1;
+var list = SCHOOLS.filter(function (s) {
+return s.province === query.province && s.category === query.category;
+}).slice().sort(function (a, b) { return a.minRank - b.minRank;});
+var hasBasis = query.rank!== null || query.score!== null;
+var withTier = list.map(function (s) {
+var oor = isOutOfReach(query.score, s.minScore);
+var tier = null;
+if (hasBasis &&!oor) {
+tier = suggestTier(query.rank, s.minRank, query.score, s.minScore);
+if (tier === null) tier = "bao";
+}
+return { school: s, outOfReach: oor, tier: tier};
+});
+var reachable = withTier.filter(function (x) { return!x.outOfReach;});
+return {
+covered: covered,
+hasBasis: hasBasis,
+list: list,
+reachable: reachable,
+outOfReachCount: withTier.length - reachable.length,
+counts: {
+chong: reachable.filter(function (x) { return x.tier === "chong";}).length,
+wen: reachable.filter(function (x) { return x.tier === "wen";}).length,
+bao: reachable.filter(function (x) { return x.tier === "bao";}).length
+}
+};
+}
+
+function renderRecommendations() {
+var sec = $("rec-section");
+if (!query) { sec.classList.add("hidden"); sec.innerHTML = ""; return;}
+var d = recData();
+var html = "";
+html += '<div class="rec-head"><p class="kicker">第二步 · 匹配结果</p>' +
+"<h2>你能报考的院校 · " + esc(query.province || "未选省份") + " " + esc(query.category) + "</h2>" +
+'<p class="hint">按院校库中 2026 年本科批普通类「最低专业组」投档线与你的成绩比较分档：' +
+"冲 = 该校最低投档分只比你高 1–10 分，是够得着的冲刺；最低投档分比你高出 10 分以上的院校" +
+"差距过大，不列入推荐。稳 = 投档分与你接近，保 = 明显低于你。" +
+"这是该校门槛最低的专业组，热门专业组分数会更高，填报前务必按专业组逐一核对；" +
+"学费为普通专业年学费区间（各校招生章程口径），中外合作、艺术类等高收费专业不计入区间。</p></div>";
+
+if (!d.covered) {
+html += '<div style="padding:1.5rem 1rem;font-size:14px;line-height:1.7">' +
+"<p style=\"font-weight:700;margin:0\">" + esc(query.province) + "的院校数据暂未收录。</p>" +
+'<p style="margin:0.25rem 0 0;color:var(--dim)">不是没有学校适合你——是这个省的投档数据我们还没核查到可靠来源，宁缺毋编。' +
+"院校库目前收录了" + COVERED_PROVINCES.join("、") + "三个省 2026 年的数据。你可以到" +
+'<a href="https://gaokao.chsi.com.cn/zyck/zy/" target="_blank" rel="noreferrer">阳光志愿系统</a>' +
+"按位次查" + esc(query.province) + "的院校，再把目标院校手动加进下方志愿表，这里照样帮你排梯度。</p></div>";
+sec.innerHTML = html;
+sec.classList.remove("hidden");
+return;
+}
+
+if (!d.hasBasis) {
+html += '<p style="padding:1.5rem 1rem;font-size:14px;line-height:1.7;color:var(--dim);margin:0">' +
+"你还没填高考分数和全省位次，没法分档。先在左侧把分数、位次填上，再点「查看我能报考的院校」。" +
+"下面先按投档位次从高到低列出" + esc(query.province) + esc(query.category) + "已收录的全部院校供你浏览。</p>";
+} else {
+var chips = [
+["all", "全部 " + d.reachable.length, null],
+["chong", "冲 " + d.counts.chong, "var(--chong)"],
+["wen", "稳 " + d.counts.wen, "var(--wen)"],
+["bao", "保 " + d.counts.bao, "var(--bao)"]
+];
+html += '<div class="chip-row" role="group" aria-label="按梯度筛选">';
+chips.forEach(function (c) {
+var active = tierFilter === c[0];
+html += '<button type="button" class="chip" data-tier-filter="' + c[0] + '" aria-pressed="' + active + '">' +
+(c[2] &&!active? '<span class="cdot" aria-hidden="true" style="background:' + c[2] + '"></span>': "") +
+esc(c[1]) + "</button>";
+});
+var mine = "";
+if (query.score!== null) mine += "你的分数 <b>" + query.score + "</b>";
+if (query.score!== null && query.rank!== null) mine += " · ";
+if (query.rank!== null) mine += "你的位次 <b>" + fmt(query.rank) + "</b>";
+html += '<span class="mine-txt tnum">' + mine + "</span></div>";
+}
+
+if (d.outOfReachCount > 0) {
+html += '<p class="oor-note">另有 ' + d.outOfReachCount + " 所院校 2026 年最低投档分比你的分数高出 10 分以上，冲刺差距过大，已从推荐里去掉——" +
+"冲只保留高你 1–10 分、够得着的院校。</p>";
+}
+
+var visible = d.reachable.filter(function (x) {
+return tierFilter === "all" ||!d.hasBasis || x.tier === tierFilter;
+});
+
+if (visible.length === 0 && d.hasBasis) {
+var msg;
+if (tierFilter === "chong") msg = "没有最低投档分只比你高 1–10 分的已收录院校——高出 10 分以上的已按规则去掉，不硬凑冲刺。换到「稳」「保」档看看，或到阳光志愿按位次查更多院校。";
+else if (tierFilter === "bao") msg = "这一档暂时没有已收录的院校。院校库目前只收录了部分 985/211 院校，你这个位次能报的普通本科院校还有很多——请到阳光志愿按位次查询后，手动加进下方志愿表，保底志愿千万别空着。";
+else msg = "这一档暂时没有已收录的院校，换个档位看看。";
+html += '<p class="empty-note">' + msg + "</p>";
+} else {
+html += '<ul class="school-list">';
+visible.forEach(function (x) { html += schoolCardHtml(x.school, x.tier);});
+html += "</ul>";
+}
+
+html += '<p class="rec-foot">院校库共收录 ' + SCHOOLS.length + " 条已核查数据（" + COVERED_PROVINCES.join("、") + "），" +
+"以 985/211 院校为主，不是完整院校名单；普通本科与高职院校请查本省《招生专业目录》。" +
+"每所学校卡片下都标了投档数据与学费的来源链接，正式填报前请再到本省考试院核对一遍。</p>";
+
+sec.innerHTML = html;
+sec.classList.remove("hidden");
+
+sec.querySelectorAll("[data-tier-filter]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+tierFilter = btn.getAttribute("data-tier-filter");
+renderRecommendations();
+});
+});
+sec.querySelectorAll("[data-add-school]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+var id = Number(btn.getAttribute("data-add-school"));
+var tier = btn.getAttribute("data-tier") || "wen";
+var s = null;
+SCHOOLS.forEach(function (x) { if (x.id === id) s = x;});
+if (!s) return;
+choices.push({
+id: nextId++,
+tier: tier,
+school: s.name,
+major: "",
+city: s.city || "",
+refRank: s.minRank,
+refScore: s.minScore,
+obey: true,
+notes: "院校库推荐 · " + s.year + " 年" + query.province + query.category + "最低投档位次"
+});
+renderChoices();
+renderRecommendations();
+});
+});
+}
+
+function schoolCardHtml(s, tier) {
+var myRank = query? query.rank: null;
+var myScore = query? query.score: null;
+var diff = myRank!== null? s.minRank - myRank: null;
+var scoreDiff = myScore!== null && s.minScore!== null? s.minScore - myScore: null;
+var diffText = "";
+if (scoreDiff!== null) {
+diffText += scoreDiff === 0? "最低分与你持平": scoreDiff > 0? "最低分比你高 " + scoreDiff + " 分": "最低分比你低 " + (-scoreDiff) + " 分";
+}
+if (scoreDiff!== null && diff!== null) diffText += " · ";
+if (diff!== null) {
+diffText += diff === 0? "与你的位次持平": diff < 0? "比你的位次高 " + fmt(-diff) + " 名": "比你的位次低 " + fmt(diff) + " 名";
+}
+var tierHtml;
+if (tier) {
+var fg = tier === "chong"? "var(--chong)": tier === "wen"? "var(--wen)": "var(--bao)";
+var bg = tier === "chong"? "var(--chong-bg)": tier === "wen"? "var(--wen-bg)": "var(--bao-bg)";
+tierHtml = '<span class="tier-pill" style="background:' + bg + ";color:" + fg + '" aria-label="梯度：' + TIER_META[tier].label + "（" + TIER_META[tier].word + '）">' +
+TIER_META[tier].label + '<span class="tier-w">' + TIER_META[tier].word + "</span></span>";
+} else {
+tierHtml = '<span class="tier-pill tier-none" aria-label="未分档（未填位次）">未分档</span>';
+}
+var tuition = "—";
+if (s.tuitionMin!== null && s.tuitionMin!== undefined) {
+tuition = fmt(s.tuitionMin);
+if (s.tuitionMax!== null && s.tuitionMax!== undefined && s.tuitionMax!== s.tuitionMin) tuition += "–" + fmt(s.tuitionMax);
+}
+var majors = s.majors? s.majors.split("、").filter(Boolean): [];
+var added = choices.some(function (c) { return c.school === s.name;});
+
+var html = '<li class="school-card"><div class="school-top"><div class="school-main">' +
+'<p class="school-name"><span class="sch-nm">' + esc(s.name) + '</span>' +
+(s.city? '<span class="sch-city">' + esc(s.city) + "</span>": "") +
+(s.tags? '<span class="tag-pill">' + esc(s.tags) + "</span>": "") + "</p>" +
+'<p class="school-diff tnum">' + s.year + " 年" + (s.groupNote? esc(s.groupNote) + " · ": "") + esc(diffText) + "</p>" +
+"</div>" + tierHtml + "</div>";
+
+html += '<dl class="metric-band"><div><dd class="tnum">' + (s.minScore!== null && s.minScore!== undefined? s.minScore: "—") + "</dd><dt>" + s.year + ' 最低分</dt></div>' +
+'<div><dd class="tnum">' + fmt(s.minRank) + "</dd><dt>最低位次</dt></div>" +
+'<div><dd class="tnum">' + tuition + "</dd><dt>学费 元/年</dt></div></dl>";
+
+if (majors.length > 0) {
+html += '<div class="majors"><p><b>王牌专业</b>（该校双一流建设学科' +
+'<a href="' + MAJORS_SOURCE_URL + '" target="_blank" rel="noreferrer">教育部名单</a>' +
+"）——是全校层面的优势学科，不代表都在上面这个最低专业组里招生；" +
+"具体能报哪些专业，看本省《招生专业目录》里该专业组的专业列表</p>" +
+'<div class="major-chips">' + majors.map(function (m) { return "<span>" + esc(m) + "</span>";}).join("") + "</div></div>";
+}
+
+if (s.tuitionMin === null || s.tuitionMin === undefined || s.tuitionNote) {
+html += '<p class="tuition-note">' + (s.tuitionMin === null || s.tuitionMin === undefined? "学费暂未收录，请查该校招生章程。": "学费说明：" + esc(s.tuitionNote)) + "</p>";
+}
+
+html += '<div class="school-foot"><p class="src-txt">投档数据来源：' +
+'<a href="' + esc(s.sourceUrl) + '" target="_blank" rel="noreferrer">' + esc(s.sourceName) + "</a>" +
+(s.tuitionSourceUrl? ' · 学费来源：<a href="' + esc(s.tuitionSourceUrl) + '" target="_blank" rel="noreferrer">招生章程/收费公示</a>': "") +
+"</p>" +
+'<button type="button" class="add-btn" data-add-school="' + s.id + '" data-tier="' + (tier || "wen") + '"' + (added? " disabled": "") +
+' aria-label="' + (added? esc(s.name) + "已在志愿表": "把" + esc(s.name) + "加入志愿表") + '">' +
+(added? "✓ 已加入志愿表": "＋ 加入志愿表") + "</button></div></li>";
+return html;
+}
+
+/* ---------- 志愿表 ---------- */
+function tierCounts() {
+return {
+chong: choices.filter(function (c) { return c.tier === "chong";}).length,
+wen: choices.filter(function (c) { return c.tier === "wen";}).length,
+bao: choices.filter(function (c) { return c.tier === "bao";}).length
+};
+}
+function computeWarnings(counts) {
+var list = [];
+if (choices.length > 0 && counts.bao === 0)
+list.push("还没有「保」志愿：梯队末尾务必留往年位次明显低于你的院校专业，防滑档。");
+if (choices.length >= 6 && counts.bao > 0 && counts.bao / choices.length < 0.2)
+list.push("保底志愿占比偏低（不足两成），可再补 1–2 个更稳妥的选择。");
+var missingRef = choices.filter(function (c) { return c.refRank == null;}).length;
+if (missingRef > 0)
+list.push("有 " + missingRef + " 条志愿还没填参考位次，梯度无从判断——请到阳光高考或本省考试院查往年投档最低位次后补上。");
+var inverted = false;
+for (var i = 1; i < choices.length; i++) {
+if (TIER_ORDER[choices[i].tier] < TIER_ORDER[choices[i - 1].tier]) inverted = true;
+}
+if (inverted)
+list.push("顺序里有梯度倒置：平行志愿按从上到下检索，一般应按冲→稳→保排列，把最想去的放前面。");
+return list;
+}
+
+function renderChoices() {
+var counts = tierCounts();
+$("choices-sub").textContent = "共 " + choices.length + " 条 · 顺序即平行志愿检索顺序，最想去的放最前";
+var mc = $("choices-counts");
+if (choices.length > 0) {
+mc.classList.remove("hidden");
+$("mc-chong").textContent = "冲 " + counts.chong;
+$("mc-wen").textContent = "稳 " + counts.wen;
+$("mc-bao").textContent = "保 " + counts.bao;
+$("export-row").classList.remove("hidden");
+$("save-note").classList.remove("hidden");
+} else {
+mc.classList.add("hidden");
+$("export-row").classList.add("hidden");
+$("save-note").classList.add("hidden");
+}
+$("choices-empty").classList.toggle("hidden", choices.length > 0);
+
+var list = $("choice-list");
+list.innerHTML = choices.map(function (c, i) {
+if (editingId === c.id) {
+return '<li><div class="edit-zone" id="edit-host-' + c.id + '"></div></li>';
+}
+return "<li>" + choiceRowHtml(c, i) + "</li>";
+}).join("");
+
+list.querySelectorAll("[data-move]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+var idx = Number(btn.getAttribute("data-idx"));
+var dir = Number(btn.getAttribute("data-move"));
+var target = idx + dir;
+if (target < 0 || target >= choices.length) return;
+var tmp = choices[idx]; choices[idx] = choices[target]; choices[target] = tmp;
+renderChoices();
+});
+});
+list.querySelectorAll("[data-del]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+var id = Number(btn.getAttribute("data-del"));
+choices = choices.filter(function (c) { return c.id!== id;});
+if (editingId === id) editingId = null;
+renderChoices();
+renderRecommendations();
+});
+});
+list.querySelectorAll("[data-edit]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+editingId = Number(btn.getAttribute("data-edit"));
+renderChoices();
+});
+});
+if (editingId!== null) {
+var host = $("edit-host-" + editingId);
+var target2 = null;
+choices.forEach(function (c) { if (c.id === editingId) target2 = c;});
+if (host && target2) mountChoiceForm(host, target2);
+else editingId = null;
+}
+renderGradient(counts);
+}
+
+function choiceRowHtml(c, i) {
+var myRank = profile.rank, myScore = profile.score;
+var diff = myRank!== null && c.refRank!== null? c.refRank - myRank: null;
+var scoreDiff = myScore!== null && c.refScore!== null? c.refScore - myScore: null;
+var meta = "";
+if (c.refRank!== null && c.refRank!== undefined) {
+meta += "参考位次 " + fmt(c.refRank);
+if (c.refScore!== null && c.refScore!== undefined) meta += " · 参考分数 " + c.refScore;
+if (scoreDiff!== null) {
+meta += " · " + (scoreDiff === 0? "参考分与你持平": scoreDiff > 0? "参考分比你高 " + scoreDiff + " 分": "参考分比你低 " + (-scoreDiff) + " 分");
+}
+if (diff!== null) {
+meta += " · " + (diff === 0? "与你的位次持平": diff < 0? "比你的位次高 " + fmt(-diff) + " 名（更难）": "比你的位次低 " + fmt(diff) + " 名（更稳）");
+}
+} else {
+meta = "参考位次未填 — 请查往年投档数据后补上";
+}
+meta += " · " + (c.obey? "服从专业调剂": "不服从调剂");
+var bg = c.tier === "chong"? "var(--chong-bg)": c.tier === "wen"? "var(--wen-bg)": "var(--bao-bg)";
+var fg = c.tier === "chong"? "var(--chong)": c.tier === "wen"? "var(--wen)": "var(--bao)";
+return '<div class="choice-row"><div class="choice-badges">' +
+'<span class="choice-idx tnum">' + (i + 1) + "</span>" +
+'<span class="tier-badge" style="background:' + bg + ";color:" + fg + '" aria-label="梯度：' + TIER_META[c.tier].label + '">' + TIER_META[c.tier].label + "</span></div>" +
+'<div class="choice-main"><p class="ch-sch">' + esc(c.school) + (c.city? '<span class="ch-city">' + esc(c.city) + "</span>": "") + "</p>" +
+(c.major? '<p class="ch-maj">' + esc(c.major) + "</p>": "") +
+'<p class="ch-meta tnum">' + esc(meta) + "</p>" +
+(c.notes? '<p class="ch-meta">备注：' + esc(c.notes) + "</p>": "") + "</div>" +
+'<div class="choice-actions">' +
+'<button type="button" class="icon-btn" data-move="-1" data-idx="' + i + '" aria-label="上移志愿 ' + esc(c.school) + '"' + (i === 0? " disabled": "") + ">↑</button>" +
+'<button type="button" class="icon-btn" data-move="1" data-idx="' + i + '" aria-label="下移志愿 ' + esc(c.school) + '"' + (i === choices.length - 1? " disabled": "") + ">↓</button>" +
+'<button type="button" class="icon-btn txt" data-edit="' + c.id + '" aria-label="编辑志愿 ' + esc(c.school) + '">编辑</button>' +
+'<button type="button" class="icon-btn txt danger" data-del="' + c.id + '" aria-label="删除志愿 ' + esc(c.school) + '">删除</button>' +
+"</div></div>";
+}
+
+/* ---------- 梯度总览 ---------- */
+function renderGradient(counts) {
+counts = counts || tierCounts();
+var total = choices.length;
+$("grad-total").textContent = total > 0? "共 " + total + " 条志愿": "";
+var body = $("grad-body");
+if (total === 0) {
+body.innerHTML = '<p style="margin:0.5rem 0 0;font-size:14px;line-height:1.7;color:var(--dim)">还没有志愿。一般建议：冲约三成、稳约四成、保约三成，且最后一个志愿务必能兜底。</p>';
+} else {
+var pct = function (n) { return Math.round((n / total) * 100);};
+body.innerHTML =
+'<div class="grad-bar" role="img" aria-label="冲 ' + counts.chong + " 个，稳 " + counts.wen + " 个，保 " + counts.bao + ' 个">' +
+'<div style="width:' + pct(counts.chong) + '%;background:var(--chong)"></div>' +
+'<div style="width:' + pct(counts.wen) + '%;background:var(--wen)"></div>' +
+'<div style="width:' + pct(counts.bao) + '%;background:var(--bao)"></div></div>' +
+'<div class="grad-counts">' +
+'<p style="background:var(--chong-bg)"><span class="gc-num tnum" style="color:var(--chong)">' + counts.chong + '</span><span class="gc-lab" style="color:var(--chong)">冲</span></p>' +
+'<p style="background:var(--wen-bg)"><span class="gc-num tnum" style="color:var(--wen)">' + counts.wen + '</span><span class="gc-lab" style="color:var(--wen)">稳</span></p>' +
+'<p style="background:var(--bao-bg)"><span class="gc-num tnum" style="color:var(--bao)">' + counts.bao + '</span><span class="gc-lab" style="color:var(--bao)">保</span></p></div>';
+}
+var warnings = computeWarnings(counts);
+var wl = $("warn-list");
+if (warnings.length > 0) {
+wl.innerHTML = warnings.map(function (w) { return "<li>" + esc(w) + "</li>";}).join("");
+wl.classList.remove("hidden");
+} else {
+wl.innerHTML = "";
+wl.classList.add("hidden");
+}
+}
+
+/* ---------- 志愿表单（新增 / 编辑共用） ---------- */
+function choiceFormHtml(prefix, initial) {
+var v = initial || { tier: "wen", school: "", major: "", city: "", refRank: null, refScore: null, obey: true, notes: ""};
+var tierBtns = ["chong", "wen", "bao"].map(function (t) {
+var active = v.tier === t;
+var style = "";
+if (active) {
+var col = t === "chong"? "var(--chong)": t === "wen"? "var(--wen)": "var(--bao)";
+var bgc = t === "chong"? "var(--chong-bg)": t === "wen"? "var(--wen-bg)": "var(--bao-bg)";
+style = ' style="border-color:' + col + ";background:" + bgc + ";color:" + col + '"';
+}
+return '<button type="button" data-tier-pick="' + t + '" aria-pressed="' + active + '" aria-label="设为' + TIER_META[t].label + '"' + style + ">" + TIER_META[t].label + "</button>";
+}).join("");
+return '<form class="choice-form" data-form="' + prefix + '" novalidate>' +
+'<div class="form-grid cfg-grid">' +
+'<div class="field span2"><label for="' + prefix + '-school">院校名称 *</label><input id="' + prefix + '-school" class="input" type="text" placeholder="如 XX大学" value="' + esc(v.school) + '" /></div>' +
+'<div class="field span2"><label for="' + prefix + '-major">专业组 / 专业</label><input id="' + prefix + '-major" class="input" type="text" placeholder="如 计算机科学与技术" value="' + esc(v.major) + '" /></div>' +
+'<div class="field"><label for="' + prefix + '-city">城市</label><input id="' + prefix + '-city" class="input" type="text" placeholder="如 武汉" value="' + esc(v.city) + '" /></div>' +
+'<div class="field"><label for="' + prefix + '-refrank">往年参考位次</label><input id="' + prefix + '-refrank" class="input tnum" type="number" inputmode="numeric" placeholder="投档最低位次" value="' + (v.refRank!= null? v.refRank: "") + '" /></div>' +
+'<div class="field"><label for="' + prefix + '-refscore">往年参考分数</label><input id="' + prefix + '-refscore" class="input tnum" type="number" inputmode="numeric" placeholder="选填" value="' + (v.refScore!= null? v.refScore: "") + '" /></div>' +
+'<div class="field"><label>梯度</label><div class="tier-picker" role="group" aria-label="梯度选择">' + tierBtns + "</div></div>" +
+"</div>" +
+'<div data-suggest-zone></div>' +
+'<div class="form-row-flex">' +
+'<label class="obey-label"><input type="checkbox" id="' + prefix + '-obey"' + (v.obey? " checked": "") + " />服从专业调剂</label>" +
+'<div class="notes-grow"><label class="hidden" for="' + prefix + '-notes">备注</label><input id="' + prefix + '-notes" class="input" type="text" placeholder="备注：如 代码 1024 / 需查章程单科要求" value="' + esc(v.notes) + '" /></div>' +
+"</div>" +
+'<p class="form-error hidden" data-form-error role="alert"></p>' +
+'<div style="display:flex;gap:0.5rem">' +
+'<button type="submit" class="submit-btn">' + (initial? "保存修改": "添加到志愿表") + "</button>" +
+'<button type="button" class="cancel-btn" data-form-cancel>取消</button>' +
+"</div></form>";
+}
+
+function mountChoiceForm(host, initial) {
+var prefix = initial? "edit-" + initial.id: "new";
+host.innerHTML = choiceFormHtml(prefix, initial);
+var form = host.querySelector("form");
+var state = {
+tier: initial? initial.tier: "wen",
+touched: false
+};
+var rankInput = form.querySelector("#" + CSS.escape(prefix + "-refrank"));
+var scoreInput = form.querySelector("#" + CSS.escape(prefix + "-refscore"));
+var suggestZone = form.querySelector("[data-suggest-zone]");
+
+function paintTier() {
+form.querySelectorAll("[data-tier-pick]").forEach(function (b) {
+var t = b.getAttribute("data-tier-pick");
+var active = state.tier === t;
+b.setAttribute("aria-pressed", String(active));
+if (active) {
+var col = t === "chong"? "var(--chong)": t === "wen"? "var(--wen)": "var(--bao)";
+var bgc = t === "chong"? "var(--chong-bg)": t === "wen"? "var(--wen-bg)": "var(--bao-bg)";
+b.style.borderColor = col; b.style.background = bgc; b.style.color = col;
+} else {
+b.style.borderColor = ""; b.style.background = ""; b.style.color = "";
+}
+});
+}
+function refreshSuggest() {
+var rr = rankInput.value.trim() === ""? null: Number(rankInput.value);
+var rs = scoreInput.value.trim() === ""? null: Number(scoreInput.value);
+var vrr = rr!== null && Number.isInteger(rr)? rr: null;
+var vrs = rs!== null && Number.isInteger(rs)? rs: null;
+var suggested = suggestTier(profile.rank, vrr, profile.score, vrs);
+var scoreBased = profile.score!== null && vrs!== null;
+var formScoreDiff = scoreBased? vrs - profile.score: null;
+var html = "";
+if (suggested &&!state.touched && state.tier!== suggested) {
+html += '<button type="button" class="suggest-btn" data-adopt="' + suggested + '">按位次差建议：这条更像「' + TIER_META[suggested].label + "」——点此采用</button>";
+}
+if (formScoreDiff!== null && formScoreDiff > 10) {
+html += '<p style="border-radius:6px;padding:0.5rem 0.75rem;font-size:12px;line-height:1.7;background:var(--warn-bg);color:var(--warn-text);margin:' + (html? "0.5rem": "0") + ' 0 0">这所学校的参考分数比你高 ' + formScoreDiff + " 分，超出 10 分的冲刺范围——真想冲也要心里有数，别占掉太多前排志愿名额。</p>";
+}
+if (suggested) {
+var note;
+if (scoreBased) {
+note = "分数差参考：参考分数比你高 1–10 分算冲、高出 10 分以上不建议冲，与你接近算稳、明显低于你算保（最终以你判断为准）。";
+} else {
+var pctTxt = profile.rank && rr? Math.round((rr / profile.rank) * 100): "—";
+note = "位次法参考：参考位次约为你位次的 " + pctTxt + "%，92% 以内算冲、92%–108% 算稳、108% 以外算保（经验区间，最终以你判断为准）。填了参考分数时改按分数差建议：高 1–10 分才算冲。";
+}
+html += '<p style="font-size:12px;color:var(--dim);margin:0.5rem 0 0;line-height:1.7">' + note + "</p>";
+}
+suggestZone.innerHTML = html;
+var adopt = suggestZone.querySelector("[data-adopt]");
+if (adopt) adopt.addEventListener("click", function () {
+state.tier = adopt.getAttribute("data-adopt");
+paintTier();
+refreshSuggest();
+});
+}
+form.querySelectorAll("[data-tier-pick]").forEach(function (b) {
+b.addEventListener("click", function () {
+state.tier = b.getAttribute("data-tier-pick");
+state.touched = true;
+paintTier();
+refreshSuggest();
+});
+});
+rankInput.addEventListener("input", refreshSuggest);
+scoreInput.addEventListener("input", refreshSuggest);
+form.querySelector("[data-form-cancel]").addEventListener("click", function () {
+if (initial) { editingId = null; renderChoices();}
+else { closeAddForm();}
+});
+form.addEventListener("submit", function (e) {
+e.preventDefault();
+var school = form.querySelector("#" + CSS.escape(prefix + "-school")).value.trim();
+var errEl = form.querySelector("[data-form-error]");
+if (!school) {
+errEl.textContent = "请填写院校名称。";
+errEl.classList.remove("hidden");
+return;
+}
+var rr = rankInput.value.trim() === ""? null: Number(rankInput.value);
+var rs = scoreInput.value.trim() === ""? null: Number(scoreInput.value);
+if (rr!== null && (!Number.isInteger(rr) || rr < 1)) {
+errEl.textContent = "参考位次请填正整数。";
+errEl.classList.remove("hidden");
+return;
+}
+if (rs!== null && (!Number.isInteger(rs) || rs < 0 || rs > 900)) {
+errEl.textContent = "参考分数请填 0–900 之间的整数。";
+errEl.classList.remove("hidden");
+return;
+}
+errEl.classList.add("hidden");
+var values = {
+tier: state.tier,
+school: school,
+major: form.querySelector("#" + CSS.escape(prefix + "-major")).value.trim(),
+city: form.querySelector("#" + CSS.escape(prefix + "-city")).value.trim(),
+refRank: rr,
+refScore: rs,
+obey: form.querySelector("#" + CSS.escape(prefix + "-obey")).checked,
+notes: form.querySelector("#" + CSS.escape(prefix + "-notes")).value.trim()
+};
+if (initial) {
+choices.forEach(function (c) { if (c.id === initial.id) Object.assign(c, values);});
+editingId = null;
+} else {
+values.id = nextId++;
+choices.push(values);
+closeAddForm();
+}
+renderChoices();
+renderRecommendations();
+});
+paintTier();
+refreshSuggest();
+}
+
+function openAddForm() {
+$("btn-open-add").classList.add("hidden");
+var host = $("add-form-host");
+host.classList.remove("hidden");
+host.innerHTML = '<p class="serif" style="font-size:16px;font-weight:700;margin:0 0 0.75rem">添加志愿</p><div id="add-form-inner"></div>';
+mountChoiceForm($("add-form-inner"), null);
+}
+function closeAddForm() {
+$("btn-open-add").classList.remove("hidden");
+var host = $("add-form-host");
+host.classList.add("hidden");
+host.innerHTML = "";
+}
+$("btn-open-add").addEventListener("click", openAddForm);
+
+/* ---------- 复制 / 下载志愿表 ---------- */
+function choicesText() {
+var lines = [];
+lines.push("我的志愿表（高考志愿填报助手公开版）");
+var head = [];
+if (profile.province) head.push("省份：" + profile.province);
+if (profile.track) head.push("科类：" + profile.track);
+if (profile.score!== null) head.push("分数：" + profile.score);
+if (profile.rank!== null) head.push("位次：" + profile.rank);
+if (profile.batch) head.push("批次：" + profile.batch);
+if (profile.subjects) head.push("选科：" + profile.subjects);
+if (head.length) lines.push(head.join(" · "));
+lines.push("");
+choices.forEach(function (c, i) {
+var line = (i + 1) + ". " + c.school;
+if (c.city) line += "（" + c.city + "）";
+if (c.major) line += " · " + c.major;
+var bits = [];
+if (c.refRank!= null) bits.push("参考位次 " + c.refRank);
+if (c.refScore!= null) bits.push("参考分数 " + c.refScore);
+bits.push(c.obey? "服从调剂": "不服从调剂");
+line += " — " + bits.join(" · ");
+if (c.notes) line += "（备注：" + c.notes + "）";
+lines.push(line);
+});
+lines.push("");
+lines.push("注：参考数据为 2026 年最低专业组投档线快照，正式填报请到本省教育考试院系统，并以当年招生专业目录为准。");
+return lines.join("\n");
+}
+$("btn-copy").addEventListener("click", function () {
+var text = choicesText();
+function done() {
+var ok = $("copy-ok");
+ok.classList.remove("hidden");
+setTimeout(function () { ok.classList.add("hidden");}, 2500);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done();});
+} else { fallbackCopy(text); done();}
+});
+function fallbackCopy(text) {
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed";
+ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy");} catch (e) { /* 忽略 */}
+document.body.removeChild(ta);
+}
+$("btn-download").addEventListener("click", function () {
+var blob = new Blob([choicesText()], { type: "text/plain;charset=utf-8"});
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url;
+a.download = "我的志愿表.txt";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function () { URL.revokeObjectURL(url);}, 1000);
+});
+
+/* ---------- 五步清单 ---------- */
+function renderChecklist() {
+var host = $("check-list");
+var html = "";
+var lastStep = "";
+CHECKLIST.forEach(function (item) {
+if (item.step!== lastStep) {
+html += '<p class="check-group-label">' + esc(item.step) + "</p>";
+lastStep = item.step;
+}
+var done =!!checkedKeys[item.key];
+html += '<label class="check-item' + (done? " done": "") + '">' +
+'<input type="checkbox" data-check="' + item.key + '"' + (done? " checked": "") + ' aria-label="' + esc(item.text) + '" />' +
+"<span>" + esc(item.text) + "</span></label>";
+});
+host.innerHTML = html;
+host.querySelectorAll("[data-check]").forEach(function (box) {
+box.addEventListener("change", function () {
+checkedKeys[box.getAttribute("data-check")] = box.checked;
+renderChecklist();
+});
+});
+var doneCount = CHECKLIST.filter(function (i) { return checkedKeys[i.key];}).length;
+$("check-count").textContent = doneCount + " / " + CHECKLIST.length + " 已完成";
+$("check-bar").style.width = (doneCount / CHECKLIST.length) * 100 + "%";
+}
+
+/* ---------- 首次渲染 ---------- */
+renderChecklist();
+renderChoices();
+</script>
+</body>
+</html>
